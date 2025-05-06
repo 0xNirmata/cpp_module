@@ -1,0 +1,33 @@
+#ifndef PHONEBOOK_HPP
+# define PHONEBOOK_HPP
+
+/* COLOR */
+# define RED "\033[0;31m"
+# define WHITE "\x1B[37m"
+# define BLACK "\033[0;30m"
+# define GREEN "\033[0;32m"
+# define MAGENTA "\033[0;35m"
+# define CYAN "\033[0;36m"
+# define RESET "\033[0m"
+
+/* INCLUDES */
+# include "Contact.hpp"
+
+class Phonebook
+{
+  private:
+	int const _maxContact;
+	int _nb_contact;
+	Contact tab[8];
+
+  public:
+	Phonebook(void);
+	Phonebook(const Phonebook &p);
+	~Phonebook(void);
+	Phonebook &operator=(const Phonebook &a);
+
+	void getContactInformation( void ) const;
+	void setContactInformation( void );
+};
+
+#endif
