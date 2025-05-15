@@ -8,12 +8,13 @@
 class HumanA {
 	private:
 		std::string _name;
-		Weapon _weapon;
+		Weapon *_weapon;
 
 	public:
 		HumanA( void );
 		HumanA( const HumanA &h );
-		HumanA( const std::string name, const Weapon &w );
+		HumanA( const std::string name, Weapon &w );
+		~HumanA( void );
 		void attack( void );
 };
 
