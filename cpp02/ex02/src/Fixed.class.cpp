@@ -84,6 +84,18 @@ bool Fixed::operator<=( const Fixed &f ) const {
 	return (this->_rawBits <= f.getRawBits());
 }
 
-Fixed Fixed::operator+( const Fixed &f ) {
-	return (this->_rawBits + f.getRawBits());
+float Fixed::operator+( const Fixed &f ) {
+	return (this->toFloat() + f.toFloat());
+}
+
+float Fixed::operator-( const Fixed &f ) {
+	return (this->toFloat() - f.toFloat());
+}
+
+float Fixed::operator*( const Fixed &f ) {
+	return (this->toFloat() * f.toFloat());
+}
+
+float Fixed::operator/( const Fixed &f ) {
+	return (this->toFloat() / f.toFloat());
 }
