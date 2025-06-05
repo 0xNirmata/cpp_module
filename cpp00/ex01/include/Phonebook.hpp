@@ -19,12 +19,14 @@ class Phonebook
 	int const _maxContact;
 	int _nb_contact;
 	Contact tab[8];
+	void	displayHeader( void ) const;
+	void	displayContact( int index ) const;
 
   public:
-	Phonebook(void);
-	Phonebook(const Phonebook &p);
-	~Phonebook(void);
-	Phonebook &operator=(const Phonebook &a);
+	Phonebook( void );
+	Phonebook( const Phonebook &p );
+	~Phonebook( void );
+	Phonebook &operator=( const Phonebook &a );
 
 	void getContactInformation( void ) const;
 	void setContactInformation( void );

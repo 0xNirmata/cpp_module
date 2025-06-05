@@ -38,8 +38,7 @@ static std::string truncate(const std::string &str)
 	return (str);
 }
 
-void Phonebook::getContactInformation(void) const
-{
+void	Phonebook::displayHeader( void ) const {
 	std::cout << std::right;
 	std::cout << std::setw(10) << "Index"
 				<< " | " << std::setw(10) << "First name"
@@ -48,7 +47,32 @@ void Phonebook::getContactInformation(void) const
 	std::cout << std::string(10, '-') << "-+-" << std::string(10,
 		'-') << "-+-" << std::string(10, '-') << "-+-" << std::string(10,
 		'-') << std::endl;
+}
 
+	void	Phonebook::displayContact( int index ) const
+
+{
+    if (index < 1 || index > this->_nb_contact || index > this->_maxContact)
+    {
+        std::cout << "Error: index out of range" << std::endl;
+        return;
+    }
+    Contact contact = tab[index - 1];
+    std::cout << std::endl
+              << "Contact #" << index << std::endl;
+    std::cout << "First Name: " << contact.getFname() << std::endl;
+    std::cout << "Last Name: " << contact.getSname() << std::endl;
+    std::cout << "Nickname: " << contact.getNickname() << std::endl;
+    std::cout << "Phone Number: " << contact.getPhonenumber() << std::endl;
+    std::cout << "Darkest Secret: " << contact.getDsecret() << std::endl
+              << std::endl;
+}
+
+void Phonebook::getContactInformation(void) const
+{
+	int	index;
+
+	displayHeader();
 	for (int i = 0; i < this->_maxContact; i++)
 	{
 		if (!tab[i].isEmpty())
@@ -57,6 +81,19 @@ void Phonebook::getContactInformation(void) const
 			<< " | " << std::setw(10) << truncate(tab[i].getSname()) << " | " << std::setw(10)
 			<< truncate(tab[i].getNickname()) << std::endl;
 		}
+	}
+	while (1)
+	{
+		std::cout << "Enter the desired index to see all informations: ";
+		std::cin >> index;
+		std::cout << index << std::endl;
+		std::cout << std::endl;
+		if (index <= 0 || index > 8 || index > this->_nb_contact) {
+			std::cout << "Index not existing, return to main menue" << std::endl, index = 0;
+			break ;
+		}
+		else
+			displayContact(index);
 	}
 	return ;
 }
@@ -73,5 +110,6 @@ void Phonebook::setContactInformation(void)
 	if (i == 8 && !this->tab[i].isEmpty())
 		i = 7;
 	this->tab[i].setContactInformation();
+	this->_nb_contact += 1;
 	return ;
 }
