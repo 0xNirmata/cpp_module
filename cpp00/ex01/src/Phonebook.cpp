@@ -38,7 +38,8 @@ static std::string truncate(const std::string &str)
 	return (str);
 }
 
-void	Phonebook::displayHeader( void ) const {
+void Phonebook::displayHeader(void) const
+{
 	std::cout << std::right;
 	std::cout << std::setw(10) << "Index"
 				<< " | " << std::setw(10) << "First name"
@@ -49,52 +50,61 @@ void	Phonebook::displayHeader( void ) const {
 		'-') << std::endl;
 }
 
-	void	Phonebook::displayContact( int index ) const
+void Phonebook::displayContact(int index) const
 
 {
-    if (index < 1 || index > this->_nb_contact || index > this->_maxContact)
-    {
-        std::cout << "Error: index out of range" << std::endl;
-        return;
-    }
-    Contact contact = tab[index - 1];
-    std::cout << std::endl
-              << "Contact #" << index << std::endl;
-    std::cout << "First Name: " << contact.getFname() << std::endl;
-    std::cout << "Last Name: " << contact.getSname() << std::endl;
-    std::cout << "Nickname: " << contact.getNickname() << std::endl;
-    std::cout << "Phone Number: " << contact.getPhonenumber() << std::endl;
-    std::cout << "Darkest Secret: " << contact.getDsecret() << std::endl
-              << std::endl;
+	if (index < 1 || index > this->_nb_contact || index > this->_maxContact)
+	{
+		std::cout << "Error: index out of range" << std::endl;
+		return ;
+	}
+	Contact contact = tab[index - 1];
+	std::cout << std::endl << "Contact #" << index << std::endl;
+	std::cout << "First Name: " << contact.getFname() << std::endl;
+	std::cout << "Last Name: " << contact.getSname() << std::endl;
+	std::cout << "Nickname: " << contact.getNickname() << std::endl;
+	std::cout << "Phone Number: " << contact.getPhonenumber() << std::endl;
+	std::cout << "Darkest Secret: " << contact.getDsecret() << std::endl << std::endl;
 }
 
 void Phonebook::getContactInformation(void) const
 {
-	int	index;
+	int index;
 
 	displayHeader();
 	for (int i = 0; i < this->_maxContact; i++)
 	{
 		if (!tab[i].isEmpty())
 		{
-			std::cout << std::setw(10) << i + 1 << " | " << std::setw(10) << truncate(tab[i].getFname())
-			<< " | " << std::setw(10) << truncate(tab[i].getSname()) << " | " << std::setw(10)
-			<< truncate(tab[i].getNickname()) << std::endl;
+			std::cout << std::setw(10) << i
+				+ 1 << " | " << std::setw(10) << truncate(tab[i].getFname()) << " | "
+				<< std::setw(10) << truncate(tab[i].getSname()) << " | " << std::setw(10)
+				<< truncate(tab[i].getNickname()) << std::endl;
 		}
 	}
 	while (1)
 	{
 		std::cout << "Enter the desired index to see all informations: ";
-		std::cin >> index;
+		if (!(std::cin >> index))
+		{
+			std::cin.clear();
+			std::cin.ignore(sizeof(std::string), '\n');
+			std::cout << "Invalid input, please enter a number." << std::endl;
+			continue ;
+		}
 		std::cout << index << std::endl;
 		std::cout << std::endl;
-		if (index <= 0 || index > 8 || index > this->_nb_contact) {
-			std::cout << "Index not existing, return to main menue" << std::endl, index = 0;
+		if (index <= 0 || index > 8 || index > this->_nb_contact)
+		{
+			std::cout << "Index not existing, return (to main menu" << std::endl);
 			break ;
 		}
 		else
+		{
 			displayContact(index);
+		}
 	}
+	std::cin.ignore(sizeof(std::string), '\n');
 	return ;
 }
 

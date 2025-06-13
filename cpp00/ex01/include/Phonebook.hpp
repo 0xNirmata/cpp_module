@@ -11,6 +11,11 @@
 # define RESET "\033[0m"
 
 /* INCLUDES */
+# include <iostream>
+# include <iomanip>
+# include <string>
+# include <limits>
+
 # include "Contact.hpp"
 
 class Phonebook

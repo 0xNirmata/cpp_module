@@ -10,14 +10,15 @@ int	main( void )
 		std::cout << "enter your command -> ";
 		std::cin >> cmd;
 
-		if (cmd == "ADD")
+		if (!cmd.compare("ADD"))
 			p.setContactInformation();
-		else if (cmd == "SEARCH")
+		else if (!cmd.compare("SEARCH"))
 			p.getContactInformation();
-		else if (cmd == "EXIT")
+		else if (!cmd.compare("EXIT"))
 			break ;
 		else
 			std::cout << "Enter valide command ( ADD | SEARCH | EXIT )" << std::endl;
+		cmd.clear();
 	}
 	return (0);
 }
