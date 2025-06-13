@@ -1,10 +1,16 @@
 #include "ClapTrap.class.hpp"
 
-//? Constructor / Destructor
-ClapTrap::ClapTrap( void ): _name("No name"), _hit(10), _energy(10), _attack(0) { return ; }
-ClapTrap::ClapTrap( const ClapTrap &c ): _name(c._name), _hit(c._hit),
-_energy(c._energy), _attack(c._attack) { return ; }
-ClapTrap::~ClapTrap( void ) { return ; }
-ClapTrap::ClapTrap( std::string name ): _name(name), _hit(10), _energy(10), _attack(0) { return ; }
+int main(void)
+{
+	ClapTrap andre("Andre"), jack("Jack");
 
+	andre.attack("Jack");
+	jack.takeDamage(2);
+	jack.beRepaired(1);
 
+	jack.attack("Andre");
+	andre.takeDamage(9);
+	andre.beRepaired(5);
+
+	return (0);
+}

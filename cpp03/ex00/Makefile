@@ -1,10 +1,10 @@
 #-------------------------------#
 #                               #
-#            FIXED              #
+#          ClapTrap             #
 #                               #
 #-------------------------------#
 
-NAME = fixed
+NAME = ClapTrap
 
 SRCDIR = src
 OBJDIR = obj
