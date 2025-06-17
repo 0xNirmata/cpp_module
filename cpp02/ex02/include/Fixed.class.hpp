@@ -32,11 +32,16 @@ class Fixed {
 		bool operator<( const Fixed &f ) const;
 		bool operator>=( const Fixed &f ) const;
 		bool operator<=( const Fixed &f ) const;
+
 		float operator+( const Fixed &f );
 		float operator-( const Fixed &f );
 		float operator*( const Fixed &f );
 		float operator/( const Fixed &f );
 
+		Fixed &operator++( void );
+		Fixed operator++( int );
+		Fixed &operator--( void );
+		Fixed operator--( int );
 };
 
 std::ostream &operator<<( std::ostream &o, Fixed const &fixed );

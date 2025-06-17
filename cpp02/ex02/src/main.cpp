@@ -1,18 +1,16 @@
 #include "Fixed.class.hpp"
+#include <iostream>
 
-int main( void ) {
+int	main(void)
+{
 	Fixed a;
-	Fixed const b( 10 );
-	Fixed const c( 42.42f );
-	Fixed const d( b );
-	Fixed e;
-
-	a = Fixed( 1234.4321f );
-	e = a + b;
-	std::cout << "d == b -> " << (d == b) << std::endl;
-	std::cout << "a !=  b -> " << (a != b) << std::endl;
-	std::cout << "a > c -> " << (a > c) << std::endl;
-	std::cout << "d < c -> " << (d < c) << std::endl;
-	std::cout << "e -> " << e << std::endl;
-	return 0;
+	Fixed const b(Fixed(5.05f) * Fixed(2));
+	std::cout << a << std::endl;
+	std::cout << ++a << std::endl;
+	std::cout << a << std::endl;
+	std::cout << a++ << std::endl;
+	std::cout << a << std::endl;
+	std::cout << b << std::endl;
+	//std::cout << Fixed::max(a, b) << std::endl;
+	return (0);
 }

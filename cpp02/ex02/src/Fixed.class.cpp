@@ -3,28 +3,28 @@
 const int Fixed::_fractionalPart = 8;
 
 Fixed::Fixed( void ): _rawBits(0) {
-	std::cout << "Default constructor called" << std::endl;
+	//std::cout << "Default constructor called" << std::endl;
 	return ;
 }
 
 Fixed::Fixed ( const Fixed &f ) {
-	std::cout << "Copy constructor called" << std::endl;
+	//std::cout << "Copy constructor called" << std::endl;
 	*this = f;
 	return ;
 }
 
 Fixed::Fixed( const int i ): _rawBits(i << this->_fractionalPart) {
-	std::cout << "Int constructor called" << std::endl;
+	//std::cout << "Int constructor called" << std::endl;
 	return ;
 }
 
 Fixed::Fixed( const float f ): _rawBits(roundf(f * (1 << this->_fractionalPart))) {
-	std::cout << "Float constructor called" << std::endl;
+	//std::cout << "Float constructor called" << std::endl;
 	return ;
 }
 
 Fixed::~Fixed( void ) {
-	std::cout << "Destructor called" << std::endl;
+	//std::cout << "Destructor called" << std::endl;
 	return ;
 }
 
@@ -53,7 +53,7 @@ std::ostream &operator<<( std::ostream &o, Fixed const &f ) {
 }
 
 Fixed &Fixed::operator=( const Fixed &f ) {
-	std::cout << "Copy assignment operator called" << std::endl;
+	//std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &f)
 		this->_rawBits = f.getRawBits();
 	return (*this);
@@ -98,4 +98,26 @@ float Fixed::operator*( const Fixed &f ) {
 
 float Fixed::operator/( const Fixed &f ) {
 	return (this->toFloat() / f.toFloat());
+}
+
+Fixed &Fixed::operator++( void ) {
+	_rawBits += 1;
+	return (*this);
+}
+
+Fixed Fixed::operator++( int ) {
+	Fixed tmp = *this;
+	_rawBits += 1;
+	return (tmp);
+}
+
+Fixed &Fixed::operator--( void ) {
+	_rawBits -= 1;
+	return (*this);
+}
+
+Fixed Fixed::operator--( int ) {
+	Fixed tmp = *this;
+	_rawBits += 1;
+	return (tmp);
 }
