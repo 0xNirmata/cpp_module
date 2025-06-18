@@ -11,7 +11,7 @@ OBJDIR = obj
 INCDIR = include
 
 # Source Files
-SRC = main.cpp ClapTrap.class.cpp
+SRC = main.cpp ClapTrap.class.cpp ScavTrap.class.cpp
 OBJ = $(SRC:.cpp=.o)
 SRC := $(addprefix $(SRCDIR)/, $(SRC))
 OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))

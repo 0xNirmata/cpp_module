@@ -1,4 +1,3 @@
-#pragma once
 #ifndef CLAPTRAP_CLASS_HPP
 # define CLAPTRAP_CLASS_HPP
 

@@ -1,4 +1,3 @@
-#pragma once
 #ifndef CLAPTRAP_CLASS_HPP
 # define CLAPTRAP_CLASS_HPP
 
@@ -16,7 +15,7 @@
 # include <string>
 
 class ClapTrap {
-	protected:
+	private:
 		std::string _name;
 		int			_hit;
 		int			_energy;
@@ -24,14 +23,14 @@ class ClapTrap {
 
 	public:
 		ClapTrap( void );
-		~ClapTrap( void );
+		virtual ~ClapTrap( void );
 		ClapTrap( const ClapTrap &c );
 		ClapTrap( std::string name );
 		ClapTrap( std::string name, unsigned int hit,
 			unsigned int energy, unsigned int attack );
 		ClapTrap &operator=(const ClapTrap &c);
 
-		void		attack( const std::string &target );
+		virtual void		attack( const std::string &target );
 		void		takeDamage( unsigned int amount );
 		void		beRepaired( unsigned int amount );
 };
