@@ -17,6 +17,7 @@ int main(void)
 	andre.beRepaired(5);
 
 	james.attack("Andre");
+	james.guardGate();
 
 	return (0);
 }

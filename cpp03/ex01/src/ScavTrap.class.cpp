@@ -27,7 +27,23 @@ ScavTrap &ScavTrap::operator=( const ScavTrap &c ) {
 	return (*this);
 }
 
-void ScavTrap::attack(const std::string &name ) {
-	ClapTrap::attack(name);
+//? Methods
+void	ScavTrap::attack( const std::string &target ) {
+	if (_energy <= 0) {
+		std::cout	<< CYAN << "<ScavTrap>" << RESET << " <" << GREEN << _name << RESET
+					<< "> as no energy left he can't attack <"
+					<< MAGENTA << target << RESET << ">" << std::endl;
+		return ;
+	}
+	_energy--;
+	std::cout	<< CYAN << "<ScavTrap>" << RESET << " <" << GREEN << this->_name << RESET
+				<< "> attacks <" << BRED << target << RESET << ">, causing <"
+				<< MAGENTA << this->_attack << RESET << "> points of damage!" << std::endl;
+	return ;
+}
+
+void ScavTrap::guardGate( void ) {
+	std::cout	<< CYAN << "<ScavTrap>" << RESET << " <" << GREEN << _name << RESET
+				<< "> is now in guard mode !" << std::endl;
 	return ;
 }

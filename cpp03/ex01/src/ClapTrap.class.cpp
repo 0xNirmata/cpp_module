@@ -47,13 +47,13 @@ ClapTrap &ClapTrap::operator=( const ClapTrap &c )
 //? Methods
 void	ClapTrap::attack( const std::string &target ) {
 	if (this->_energy <= 0) {
-		std::cout	<< "ClapTrap <" << GREEN << this->_name << RESET
+		std::cout	<< BRED << "<ClapTrap>" << RESET << " <" << GREEN << this->_name << RESET
 					<< "> as no energy left he can't attack <"
 					<< MAGENTA << target << RESET << ">" << std::endl;
 		return ;
 	}
 	this->_energy--;
-	std::cout	<< "ClapTrap <" << GREEN << this->_name << RESET
+	std::cout	<< BRED << "<ClapTrap>" << RESET << " <" << GREEN << this->_name << RESET
 				<< "> attacks <" << BRED << target << RESET << ">, causing <"
 				<< MAGENTA << this->_attack << RESET << "> points of damage!" << std::endl;
 	return ;
@@ -63,7 +63,7 @@ void	ClapTrap::takeDamage( unsigned int amount ) {
 	this->_hit -= amount;
 	if (this->_hit < 0)
 		this->_hit = 0;
-	std::cout	<< "ClapTrap <" << GREEN << this->_name << RESET
+	std::cout	<< BRED << "<ClapTrap>" << RESET << " <" << GREEN << this->_name << RESET
 				<< "> take <" << BRED << amount << RESET << "> points of damage. <"
 				<< GREEN << this->_hit  << RESET << "> life point left." << std::endl;
 	return ;
@@ -71,12 +71,12 @@ void	ClapTrap::takeDamage( unsigned int amount ) {
 
 void	ClapTrap::beRepaired( unsigned int amount ) {
 	if (this->_energy <= 0) {
-		std::cout	<< "ClapTrap <" << GREEN << this->_name << RESET
+		std::cout	<< BRED << "<ClapTrap>" << RESET << " <" << GREEN << this->_name << RESET
 					<< "> as no energy left he can't repair himself." << std::endl;
 		return ;
 	}
 	this->_energy--;
-	std::cout	<< "ClapTrap <" << GREEN << this->_name << RESET
+	std::cout	<< BRED << "<ClapTrap>" << RESET << " <" << GREEN << this->_name << RESET
 				<< "> repair himself <" << CYAN << amount << RESET
 				<< "> point." << std::endl;
 	return ;

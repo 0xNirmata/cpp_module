@@ -17,6 +17,7 @@ class ScavTrap : public ClapTrap {
 		ScavTrap &operator=( const ScavTrap &c );
 
 		void attack( const std::string &name );
+		void guardGate( void );
 };
 
 #endif
