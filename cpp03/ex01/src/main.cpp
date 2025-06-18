@@ -6,7 +6,7 @@
 int main(void)
 {
 	ClapTrap andre("Andre"), jack("Jack");
-	ScavTrap james;
+	ScavTrap james("James");
 
 	andre.attack("Jack");
 	jack.takeDamage(2);
