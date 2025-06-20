@@ -15,7 +15,7 @@ ScavTrap::ScavTrap( const ScavTrap &c ): ClapTrap(c) {
 	return ;
 }
 
-ScavTrap::ScavTrap( const std::string name ): ClapTrap(name, 100, 50, 20) {
+ScavTrap::ScavTrap( const std::string &name ): ClapTrap(name, 100, 50, 20) {
 	std::cout << PURPLE << "<ScavTrap> " << RESET << "Overloaded Constructor called." << std::endl;
 	return ;
 }
@@ -42,7 +42,7 @@ void	ScavTrap::attack( const std::string &target ) {
 	return ;
 }
 
-void ScavTrap::guardGate( void ) {
+void ScavTrap::guardGate( void ) const {
 	std::cout	<< PURPLE << "<ScavTrap>" << RESET << " <" << GREEN << _name << RESET
 				<< "> is now in guard mode !" << std::endl;
 	return ;

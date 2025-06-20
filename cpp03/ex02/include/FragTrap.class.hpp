@@ -13,11 +13,11 @@ class FragTrap : public ClapTrap {
 		FragTrap( void );
 		~FragTrap( void );
 		FragTrap( const FragTrap &c );
-		FragTrap( std::string name );
+		FragTrap( const std::string &name );
 		FragTrap &operator=( const FragTrap &c );
 
 		void attack( const std::string &name );
-		void highFivesGuys( void );
+		void highFivesGuys( void ) const;
 };
 
 #endif

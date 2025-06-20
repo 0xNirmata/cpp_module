@@ -15,7 +15,7 @@ FragTrap::FragTrap( const FragTrap &c ): ClapTrap(c) {
 	return ;
 }
 
-FragTrap::FragTrap( const std::string name ): ClapTrap(name, 100, 100, 30) {
+FragTrap::FragTrap( const std::string &name ): ClapTrap(name, 100, 100, 30) {
 	std::cout << BLUE << "<FragTrap> " << RESET << "Overloaded Constructor called." << std::endl;
 	return ;
 }
@@ -41,7 +41,7 @@ void	FragTrap::attack( const std::string &target ) {
 	return ;
 }
 
-void FragTrap::highFivesGuys( void ) {
+void FragTrap::highFivesGuys( void ) const {
 	std::cout << BLUE << "<FragTrap> " << RESET << "Guys ! Give me a high five !!!" << std::endl;
 	return ;
 }

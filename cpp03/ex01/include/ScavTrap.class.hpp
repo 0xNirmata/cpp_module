@@ -13,11 +13,11 @@ class ScavTrap : public ClapTrap {
 		ScavTrap( void );
 		~ScavTrap( void );
 		ScavTrap( const ScavTrap &c );
-		ScavTrap( std::string name );
+		ScavTrap( const std::string &name );
 		ScavTrap &operator=( const ScavTrap &c );
 
 		void attack( const std::string &name );
-		void guardGate( void );
+		void guardGate( void ) const;
 };
 
 #endif

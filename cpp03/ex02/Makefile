@@ -1,10 +1,10 @@
 #-------------------------------#
 #                               #
-#          ClapTrap             #
+#          FragTrap             #
 #                               #
 #-------------------------------#
 
-NAME = ClapTrap
+NAME = FragTrap
 
 SRCDIR = src
 OBJDIR = obj
