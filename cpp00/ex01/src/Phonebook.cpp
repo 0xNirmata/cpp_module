@@ -84,7 +84,7 @@ void Phonebook::getContactInformation(void) const
 	}
 	while (1)
 	{
-		std::cout << "Enter the desired index to see all informations: ";
+		std::cout << "Enter the desired index to see all informations (enter 0 to quit): ";
 		if (!(std::cin >> index))
 		{
 			std::cin.clear();
@@ -96,8 +96,8 @@ void Phonebook::getContactInformation(void) const
 		std::cout << std::endl;
 		if (index <= 0 || index > 8 || index > this->_nb_contact)
 		{
-			std::cout << "Index not existing, return (to main menu" << std::endl);
-			break ;
+			std::cout << "Index not existing, return to main menu" << std::endl;
+			return ;
 		}
 		else
 		{
