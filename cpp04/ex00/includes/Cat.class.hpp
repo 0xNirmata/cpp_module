@@ -1,0 +1,19 @@
+#pragma once
+
+#include <iostream>
+#include <string>
+
+#include "Animal.class.hpp"
+
+class Cat : public Animal {
+	private:
+
+	public:
+		Cat( void );
+		Cat( const Cat &d );
+		Cat( const std::string &type );
+		~Cat( void );
+		Cat &operator=( const Cat &d );
+
+		void makeSound( void ) const;
+};

@@ -15,6 +15,8 @@ class Dog : public Animal {
 		Dog( const std::string &type );
 		~Dog( void );
 		Dog &operator=( const Dog &d );
+
+		void makeSound( void ) const;
 };
 
 #endif

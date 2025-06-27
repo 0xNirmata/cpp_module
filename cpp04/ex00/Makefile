@@ -8,10 +8,11 @@ NAME = Animals
 
 SRCDIR = src
 OBJDIR = obj
-INCDIR = include
+INCDIR = includes
 
 # Source Files
-SRC = main.cpp Animal.class.cpp Dog.class.cpp Cat.class.cpp
+SRC =	Main.cpp Animal.class.cpp Dog.class.cpp Cat.class.cpp \
+		WrongAnimal.class.cpp WrongCat.class.cpp
 OBJ = $(SRC:.cpp=.o)
 SRC := $(addprefix $(SRCDIR)/, $(SRC))
 OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))

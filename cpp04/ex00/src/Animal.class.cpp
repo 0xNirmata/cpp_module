@@ -10,7 +10,7 @@ Animal::Animal( const Animal &a ) : _type(a._type) {
 	return ;
 }
 
-Animal::Animal( const std::string &type) : _type(type) {
+Animal::Animal( const std::string &type ) : _type(type) {
 	std::cout << CYAN << "<Animal>" << RESET << " Overloaded Constructor called" << std::endl;
 	return ;
 }
