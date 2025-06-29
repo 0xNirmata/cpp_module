@@ -67,45 +67,52 @@ void Phonebook::displayContact(int index) const
 	std::cout << "Darkest Secret: " << contact.getDsecret() << std::endl << std::endl;
 }
 
-void Phonebook::getContactInformation(void) const
+int Phonebook::getContactInformation(void) const
 {
-	int index;
+    int index;
 
-	displayHeader();
-	for (int i = 0; i < this->_maxContact; i++)
-	{
-		if (!tab[i].isEmpty())
-		{
-			std::cout << std::setw(10) << i
-				+ 1 << " | " << std::setw(10) << truncate(tab[i].getFname()) << " | "
-				<< std::setw(10) << truncate(tab[i].getSname()) << " | " << std::setw(10)
-				<< truncate(tab[i].getNickname()) << std::endl;
-		}
-	}
-	while (1)
-	{
-		std::cout << "Enter the desired index to see all informations (enter 0 to quit): ";
-		if (!(std::cin >> index))
-		{
-			std::cin.clear();
-			std::cin.ignore(sizeof(std::string), '\n');
-			std::cout << "Invalid input, please enter a number." << std::endl;
-			continue ;
-		}
-		std::cout << index << std::endl;
-		std::cout << std::endl;
-		if (index <= 0 || index > 8 || index > this->_nb_contact)
-		{
-			std::cout << "Index not existing, return to main menu" << std::endl;
-			return ;
-		}
-		else
-		{
-			displayContact(index);
-		}
-	}
-	std::cin.ignore(sizeof(std::string), '\n');
-	return ;
+    displayHeader();
+    for (int i = 0; i < this->_maxContact; i++)
+    {
+        if (!tab[i].isEmpty())
+        {
+            std::cout << std::setw(10) << i + 1 << " | "
+					<< std::setw(10) << truncate(tab[i].getFname()) << " | "
+					<< std::setw(10) << truncate(tab[i].getSname()) << " | "
+					<< std::setw(10) << truncate(tab[i].getNickname()) << std::endl;
+        }
+    }
+    while (1)
+    {
+        std::cout << "Enter the desired index to see all informations (enter 0 to quit): ";
+        if (!(std::cin >> index))
+        {
+			if (std::cin.eof())
+				{
+					std::cout << RED << std::endl << "EOF detected, returning to main menu" << RESET << std::endl;
+					std::cin.clear();
+					std::cin.ignore(10000, '\n');
+					return (1);
+				}
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout << "Invalid input, please enter a number." << std::endl;
+            continue;
+        }
+        std::cin.ignore(10000, '\n');
+        std::cout << index << std::endl;
+        std::cout << std::endl;
+        if (index <= 0 || index > 8 || index > this->_nb_contact)
+        {
+            std::cout << "Index not existing, return to main menu" << std::endl;
+            return (0);
+        }
+        else
+        {
+            displayContact(index);
+        }
+    }
+    return (0);
 }
 
 void Phonebook::setContactInformation(void)

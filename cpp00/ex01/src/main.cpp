@@ -10,10 +10,20 @@ int	main( void )
 		std::cout << "enter your command -> ";
 		std::cin >> cmd;
 
+		if (std::cin.eof())
+        {
+            std::cout << std::endl << "EOF detected, returning to main menu" << std::endl;
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            return (1);
+		}
 		if (!cmd.compare("ADD"))
 			p.setContactInformation();
 		else if (!cmd.compare("SEARCH"))
-			p.getContactInformation();
+		{
+			if (p.getContactInformation())
+			return (1);
+		}
 		else if (!cmd.compare("EXIT"))
 			break ;
 		else

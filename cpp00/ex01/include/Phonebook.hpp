@@ -33,7 +33,7 @@ class Phonebook
 	~Phonebook( void );
 	Phonebook &operator=( const Phonebook &a );
 
-	void getContactInformation( void ) const;
+	int getContactInformation( void ) const;
 	void setContactInformation( void );
 };
 
