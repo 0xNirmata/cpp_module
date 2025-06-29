@@ -1,6 +1,6 @@
 #include "Cat.class.hpp"
 
-Cat::Cat( void ): Animal( "Cat" ) {
+Cat::Cat( void ): Animal( "Cat", "<CAT> ideas" ) {
 	std::cout << GREEN << "<Cat>" << RESET << " Default Constructor called" << std::endl;
 	return ;
 }

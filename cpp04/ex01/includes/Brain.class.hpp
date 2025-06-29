@@ -7,11 +7,15 @@
 
 class Brain {
 	private:
-		std::string _ideas[100];
+		static const int _lenght = 100;
+		std::string _ideas[_lenght];
 
 	public:
 		Brain( void );
 		Brain( const Brain &b );
+		Brain( const std::string &idea );
 		~Brain( void );
 		Brain &operator=( const Brain &b );
+
+		void getIdeas( void ) const;
 };
