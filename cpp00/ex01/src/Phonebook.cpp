@@ -117,16 +117,9 @@ int Phonebook::getContactInformation(void) const
 
 void Phonebook::setContactInformation(void)
 {
-	int	i;
-
-	for (i = 0; i < this->_maxContact; i++)
-	{
-		if (this->tab[i].isEmpty())
-			break ;
-	}
-	if (i == 8 && !this->tab[i].isEmpty())
-		i = 7;
-	this->tab[i].setContactInformation();
+	if (this->_nb_contact == 8 && !this->tab[this->_nb_contact].isEmpty())
+		this->_nb_contact = 0;
+	this->tab[this->_nb_contact].setContactInformation();
 	this->_nb_contact += 1;
 	return ;
 }
