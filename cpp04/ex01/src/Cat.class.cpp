@@ -2,6 +2,7 @@
 
 Cat::Cat( void ): Animal( "Cat") {
 	std::cout << GREEN << "<Cat>" << RESET << " Default Constructor called" << std::endl;
+	this->_brain = new Brain();
 	return ;
 }
 
@@ -35,11 +36,8 @@ void Cat::makeSound( void ) const {
 void Cat::showIdeas( void ) const {
 	std::string *tab = this->_brain->getIdeas();
 
-	while (tab)
-	{
-		std::cout << *tab << std::endl;
-		tab++;
-	}
+	for (int i = 0; i < ; i++)
+		std::cout << tab[i] << std::endl;
 	return ;
 }
 

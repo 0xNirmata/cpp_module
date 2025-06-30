@@ -14,7 +14,7 @@ class Brain {
 		Brain( void );
 		Brain( const Brain &b );
 		Brain( const int &i, const std::string &idea );
-		~Brain( void );
+		virtual ~Brain( void );
 		Brain &operator=( const Brain &b );
 
 		std::string *getIdeas( void );

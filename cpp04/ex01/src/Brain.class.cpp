@@ -35,8 +35,15 @@ std::string *Brain::getIdeas( void ) {
 	return (this->_ideas);
 }
 
-void Brain::setIdeas(const int &i, const std::string &idea ) {
-	for (int j = 0; j < *i; j++)
+void Brain::setIdeas( const int &i, const std::string &idea ) {
+	std::cout << "[DEBUG] Brain this: " << this << std::endl;
+	std::cout << "[DEBUG] Writing '" << idea << "' i = " << i << std::endl;
+
+	if (i < 0 || i >= _lenght) {
+		std::cerr << "Invalid index: " << i << std::endl;
+		return;
+	}
+
+	for (int j = 0; j < i; j++)
 		this->_ideas[j] = idea;
-	return ;
 }
