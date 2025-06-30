@@ -4,7 +4,7 @@
 #include <string>
 
 #include "Animal.class.hpp"
-# include "Colors.hpp"
+#include "Colors.hpp"
 
 class Cat : public Animal {
 	private:
