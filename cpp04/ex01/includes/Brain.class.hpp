@@ -17,6 +17,6 @@ class Brain {
 		~Brain( void );
 		Brain &operator=( const Brain &b );
 
-		std::string getIdeas( void ) const;
+		std::string *getIdeas( void );
 		void setIdeas( const int &i, const std::string &idea );
 };

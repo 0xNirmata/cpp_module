@@ -12,10 +12,10 @@ Brain::Brain( const Brain &b ) {
 	return ;
 }
 
-Brain::Brain( const std::string &idea ) {
+Brain::Brain( const int &i, const std::string &idea ) {
 	std::cout << GREEN << "<Brain>" << RESET << " Default Constructor called" << std::endl;
-	for(int i = 0; i < this->_lenght; i++)
-		this->_ideas[i] = idea;
+	for(int j = 0; j < i; j++)
+		this->_ideas[j] = idea;
 	return ;
 }
 
@@ -31,8 +31,12 @@ Brain &Brain::operator=( const Brain &b ) {
 	return (*this);
 }
 
-void Brain::getIdeas( void ) const {
-	for(int i = 0; i < this->_lenght; i++)
-		std::cout << this->_ideas[i] << std::endl;
+std::string *Brain::getIdeas( void ) {
+	return (this->_ideas);
+}
+
+void Brain::setIdeas(const int &i, const std::string &idea ) {
+	for (int j = 0; j < *i; j++)
+		this->_ideas[j] = idea;
 	return ;
 }

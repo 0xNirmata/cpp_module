@@ -33,7 +33,7 @@ void Cat::makeSound( void ) const {
 }
 
 void Cat::showIdeas( void ) const {
-	std::string *tab = &this->_brain->getIdeas();
+	std::string *tab = this->_brain->getIdeas();
 
 	while (tab)
 	{
@@ -44,6 +44,6 @@ void Cat::showIdeas( void ) const {
 }
 
 void Cat::setIdeas( const int &i, const std::string &ideas ) {
-	this->_brain.setIdeas(i, ideas);
+	this->_brain->setIdeas(i, ideas);
 	return ;
 }
