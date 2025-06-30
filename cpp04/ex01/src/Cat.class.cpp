@@ -1,6 +1,6 @@
 #include "Cat.class.hpp"
 
-Cat::Cat( void ): Animal( "Cat", "<CAT> ideas" ) {
+Cat::Cat( void ): Animal( "Cat") {
 	std::cout << GREEN << "<Cat>" << RESET << " Default Constructor called" << std::endl;
 	return ;
 }
@@ -29,5 +29,21 @@ Cat &Cat::operator=( const Cat &d ) {
 
 void Cat::makeSound( void ) const {
 	std::cout << GREEN << "<Cat>" << RESET << " Miaou Miaou !" << std::endl;
+	return ;
+}
+
+void Cat::showIdeas( void ) const {
+	std::string *tab = &this->_brain->getIdeas();
+
+	while (tab)
+	{
+		std::cout << *tab << std::endl;
+		tab++;
+	}
+	return ;
+}
+
+void Cat::setIdeas( const int &i, const std::string &ideas ) {
+	this->_brain.setIdeas(i, ideas);
 	return ;
 }

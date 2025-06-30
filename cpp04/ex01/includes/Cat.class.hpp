@@ -8,6 +8,7 @@
 
 class Cat : public Animal {
 	private:
+		Brain *_brain;
 
 	public:
 		Cat( void );
@@ -17,4 +18,7 @@ class Cat : public Animal {
 		Cat &operator=( const Cat &d );
 
 		void makeSound( void ) const;
+		void showIdeas( void ) const;
+
+		void setIdeas( const int &i, const std::string &idea );
 };

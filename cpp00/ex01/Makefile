@@ -26,7 +26,7 @@ ARFLAGS = rcs
 
 # Compiler and Flags
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -I$(INCDIR) -g3
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -I$(INCDIR) -g3 -g
 
 # Compilation mode (silent by default, set VERBOSE=1 to show commands)
 VERBOSE ?= 0

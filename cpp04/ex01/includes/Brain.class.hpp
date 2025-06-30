@@ -13,9 +13,10 @@ class Brain {
 	public:
 		Brain( void );
 		Brain( const Brain &b );
-		Brain( const std::string &idea );
+		Brain( const int &i, const std::string &idea );
 		~Brain( void );
 		Brain &operator=( const Brain &b );
 
-		void getIdeas( void ) const;
+		std::string getIdeas( void ) const;
+		void setIdeas( const int &i, const std::string &idea );
 };

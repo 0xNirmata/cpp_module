@@ -12,13 +12,12 @@ int	main(void)
 	const Animal *cat = new Cat();
 
 	const Animal *m1 = new Animal(*meta);
-	const Animal *d1 = new Dog();
+	const Cat *d1 = new Cat();
 
 	delete(meta);
 	delete(dog);
 	delete(cat);
 
-	m1->showIdeas();
 	d1->showIdeas();
 
 	delete(m1);
