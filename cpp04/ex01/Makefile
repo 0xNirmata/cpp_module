@@ -1,10 +1,10 @@
 #-------------------------------#
 #                               #
-#          Animals              #
+#          BRAIN              #
 #                               #
 #-------------------------------#
 
-NAME = Animals
+NAME = BRAIN
 
 SRCDIR = src
 OBJDIR = obj

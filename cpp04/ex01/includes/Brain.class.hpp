@@ -7,8 +7,7 @@
 
 class Brain {
 	private:
-		static const int _lenght = 100;
-		std::string _ideas[_lenght];
+		std::string _ideas[100];
 
 	public:
 		Brain( void );
@@ -17,6 +16,6 @@ class Brain {
 		virtual ~Brain( void );
 		Brain &operator=( const Brain &b );
 
-		std::string *getIdeas( void );
+		std::string getIdeas( const int &i );
 		void setIdeas( const int &i, const std::string &idea );
 };

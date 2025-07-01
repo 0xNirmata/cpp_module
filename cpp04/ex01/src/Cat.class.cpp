@@ -13,9 +13,9 @@ Cat::Cat( void ): Animal() {
 	return ;
 }
 
-Cat::Cat( Cat &d ): Animal() {
+Cat::Cat( const Cat &d ): Animal(d) {
 	std::cout << GREEN << "<Cat>" << RESET << " Copy Constructor called" << std::endl;
-	*this = d;
+	this->_brain = new Brain(*d._brain);
 	return ;
 }
 
@@ -30,14 +30,15 @@ Cat &Cat::operator=( const Cat &d ) {
 	if (this != &d)
 	{
 		this->_type = d._type;
-		this->_brain = new Brain();
+		if (this->_brain)
+			delete(this->_brain);
+		this->_brain = new Brain(*d._brain);
 		if (!this->_brain)
 		{
 			perror("Cat brain allocation failed");
 			std::cout << "Exiting program" << std::endl;
 			exit(1);
 		}
-		*this->_brain = *d._brain;
 	}
 	return (*this);
 }
@@ -47,12 +48,10 @@ void Cat::makeSound( void ) const {
 	return ;
 }
 
-void Cat::showIdeas( void ) const {
-	std::string *tab = this->_brain->getIdeas();
-
-	for (int i = 0; i < 3; i++)
-		std::cout << tab[i] << std::endl;
-	return ;
+void Cat::getIdeas() const {
+	for (int i = 0; i < 5; i++)
+		std::cout << "Idea : " << i << " of the Cat is :"
+		<< this->_brain->getIdeas(i) << std::endl;
 }
 
 void Cat::setIdeas( const int &i, const std::string &ideas ) {
