@@ -7,32 +7,61 @@
 
 int	main(void)
 {
-	const int nb = 5;
-	const std::string s = "Miaou Miou idea";
-	const Animal *meta = new Animal();
-	const Animal *dog = new Dog();
-	Cat *cat = new Cat();
 
-	const Animal *m1 = new Animal(*meta);
-	Cat *d1 = new Cat(*cat);
+	std::cout << "=== Tab creation ===\n" << std::endl;
 
-	std::cout << "=== Preparing to show ideas ===" << std::endl;
+	const Animal *a[6];
 
-	cat->setIdeas(nb, s);
-	cat->getIdeas();
+	std::cout << "Dogs constuction\n\n" << std::endl;
+	for (int i = 0; i < 3; i++)
+		a[i] = new Dog();
 
-	delete(meta);
-	delete(dog);
-	delete(cat);
-	delete(m1);
+	std::cout << "\n\nCats constuction\n\n" << std::endl;
+	for (int i = 3; i < 6; i++)
+		a[i] = new Cat();
 
-	std::cout << "=== Preparing to show ideas ===" << std::endl;
-
-	d1->getIdeas();
-
-	delete(d1);
+	std::cout << "\n\nDestruction of everything\n\n" << std::endl;
+	for (int i = 0; i < 6; i++)
+		delete a[i];
 
 	std::cout << "\n\n===========================================================\n\n" << std::endl;
+
+
+	const int nb = 5;
+	const std::string scat = "Miaou Miou idea";
+	const std::string sdog = "Wouf Wouf idea";
+
+	Dog *dog = new Dog();
+	Cat *cat = new Cat();
+
+	std::cout << "\n\n=== Preparing to show ideas ===\n" << std::endl;
+
+	cat->setIdeas(nb, scat);
+	cat->getIdeas();
+
+	dog->setIdeas(nb, sdog);
+	dog->getIdeas();
+
+	std::cout << "\n\n===========================================================\n\n" << std::endl;
+
+	Dog *d1 = new Dog(*dog);
+	Cat *c1 = new Cat(*cat);
+
+	std::cout << std::endl;
+
+	delete(dog);
+	delete(cat);
+
+	std::cout << "\n\n=== Preparing to show ideas (Copy) ===\n" << std::endl;
+
+	d1->getIdeas();
+	c1->getIdeas();
+
+	std::cout << "\n\n===========================================================\n\n" << std::endl;
+
+	delete(d1);
+	delete(c1);
+	std::cout << "\n\n" << std::endl;
 
 	return (0);
 }

@@ -49,8 +49,8 @@ void Cat::makeSound( void ) const {
 }
 
 void Cat::getIdeas() const {
-	for (int i = 0; i < 5; i++)
-		std::cout << "Idea : " << i << " of the Cat is :"
+	for (int i = 0; i < 3; i++)
+		std::cout << "Idea: " << i << " of the Cat is: "
 		<< this->_brain->getIdeas(i) << std::endl;
 }
 
