@@ -58,19 +58,19 @@ void Phonebook::displayContact(int index) const
 		std::cout << "Error: index out of range" << std::endl;
 		return ;
 	}
-	Contact contact = tab[index - 1];
 	std::cout << std::endl << "Contact #" << index << std::endl;
-	std::cout << "First Name: " << contact.getFname() << std::endl;
-	std::cout << "Last Name: " << contact.getSname() << std::endl;
-	std::cout << "Nickname: " << contact.getNickname() << std::endl;
-	std::cout << "Phone Number: " << contact.getPhonenumber() << std::endl;
-	std::cout << "Darkest Secret: " << contact.getDsecret() << std::endl << std::endl;
+	std::cout << "First Name: " << tab[index - 1].getFname() << std::endl;
+	std::cout << "Last Name: " << tab[index - 1].getSname() << std::endl;
+	std::cout << "Nickname: " << tab[index - 1].getNickname() << std::endl;
+	std::cout << "Phone Number: " << tab[index - 1].getPhonenumber() << std::endl;
+	std::cout << "Darkest Secret: " << tab[index - 1].getDsecret() << std::endl << std::endl;
 }
 
 int Phonebook::getContactInformation(void) const
 {
     int index;
 
+	std::cout << "\n" << std::endl;
     displayHeader();
     for (int i = 0; i < this->_maxContact; i++)
     {
@@ -84,7 +84,7 @@ int Phonebook::getContactInformation(void) const
     }
     while (1)
     {
-        std::cout << "Enter the desired index to see all informations (enter 0 to quit): ";
+        std::cout << "\nEnter the desired index to see all informations (enter 0 to quit): ";
         if (!(std::cin >> index))
         {
 			if (std::cin.eof())
@@ -100,13 +100,17 @@ int Phonebook::getContactInformation(void) const
             continue;
         }
         std::cin.ignore(10000, '\n');
-        std::cout << index << std::endl;
         std::cout << std::endl;
-        if (index <= 0 || index > 8 || index > this->_nb_contact)
+        if (index < 0 || index > 8 || index > this->_nb_contact)
         {
             std::cout << "Index not existing, return to main menu" << std::endl;
             return (0);
         }
+		else if (index == 0)
+		{
+			std::cout << "Exiting to main menu" << std::endl;
+			return (0);
+		}
         else
         {
             displayContact(index);

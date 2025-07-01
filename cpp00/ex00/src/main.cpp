@@ -8,12 +8,8 @@ int	main(int ac, char **av)
 		{
 			for (int j = 0; av[i][j]; j++)
 			{
-				if (av[i][j] >= 97 && av[i][j] <= 122)
-					std::cout << (char)(av[i][j] - 32);
-				else
-					std::cout << av[i][j];
+				std::cout << (char)std::toupper(av[i][j]) << std::endl;
 			}
-			std::cout << ' ';
 		}
 		std::cout << std::endl;
 	}
