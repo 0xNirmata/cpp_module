@@ -2,6 +2,8 @@
 
 #include <iostream>
 #include <string>
+#include <cstdio>
+#include <cstdlib>
 
 #include "Animal.class.hpp"
 #include "Colors.hpp"
@@ -12,8 +14,7 @@ class Cat : public Animal {
 
 	public:
 		Cat( void );
-		Cat( const Cat &d );
-		Cat( const std::string &type );
+		Cat( Cat &d );
 		~Cat( void );
 		Cat &operator=( const Cat &d );
 

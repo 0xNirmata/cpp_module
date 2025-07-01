@@ -39,7 +39,7 @@ void Brain::setIdeas( const int &i, const std::string &idea ) {
 	std::cout << "[DEBUG] Brain this: " << this << std::endl;
 	std::cout << "[DEBUG] Writing '" << idea << "' i = " << i << std::endl;
 
-	if (i < 0 || i >= _lenght) {
+	if (i < 0 || i >= this->_lenght) {
 		std::cerr << "Invalid index: " << i << std::endl;
 		return;
 	}
