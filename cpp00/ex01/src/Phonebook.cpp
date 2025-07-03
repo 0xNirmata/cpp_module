@@ -88,12 +88,12 @@ int Phonebook::getContactInformation(void) const
         if (!(std::cin >> index))
         {
 			if (std::cin.eof())
-				{
-					std::cout << RED << std::endl << "EOF detected, returning to main menu" << RESET << std::endl;
-					std::cin.clear();
-					std::cin.ignore(10000, '\n');
-					return (1);
-				}
+			{
+				std::cout << RED << std::endl << "EOF detected, returning to main menu" << RESET << std::endl;
+				std::cin.clear();
+				std::cin.ignore(10000, '\n');
+				return (1);
+			}
             std::cin.clear();
             std::cin.ignore(10000, '\n');
             std::cout << "Invalid input, please enter a number." << std::endl;
