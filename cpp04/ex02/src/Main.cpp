@@ -5,7 +5,19 @@
 #include "Dog.class.hpp"
 #include "Cat.class.hpp"
 
-int	main(void)
+int main()
+{
+	//AAnimal *an = new AAnimal();
+	//an->makesound();
+	AAnimal *cat = new Cat();
+	cat->makeSound();
+	AAnimal *zou = new Dog();
+	zou->makeSound();
+	delete cat;
+	delete zou;
+}
+
+/*int	main(void)
 {
 
 	std::cout << "=== Tab creation ===\n" << std::endl;
@@ -64,4 +76,4 @@ int	main(void)
 	std::cout << "\n\n" << std::endl;
 
 	return (0);
-}
+}*/
