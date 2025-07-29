@@ -12,8 +12,6 @@ const char *Bureaucrat::GradeTooHighException::what( void ) const throw() {
 /**
  *? Constructors / Destructors
 */
-Bureaucrat::Bureaucrat( void ): _name("No name"), _grade(150) { return ; }
-
 Bureaucrat::Bureaucrat( const std::string &name, const int &grade ): _name(name) {
 	if (grade > LOWEST)
 		throw GradeTooHighException();

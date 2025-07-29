@@ -13,9 +13,7 @@ class Bureaucrat {
 		int _grade;
 
 	public:
-		Bureaucrat( void );
 		Bureaucrat( const std::string &name, const int &grade );
-
 		~Bureaucrat ( void );
 
 		// GETTERS
