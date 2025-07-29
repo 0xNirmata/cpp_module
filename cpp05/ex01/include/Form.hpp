@@ -14,6 +14,11 @@ class Form {
 		const int _requiredGradeExec;
 
 	public:
+		Form( void );
+		Form( const Form &f );
+		~Form( void );
+		Form &operator=( const Form &f );
+
 		Form( const std::string &name, const int &gradeRequiredSign, const int &gradeRequiredExec );
 
 		void beSigned( const Bureaucrat &b );

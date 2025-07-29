@@ -1,22 +1,39 @@
 #include "Form.hpp"
 
+Form::Form( void ):
+	_name("default"), _isSigned(false), _requiredGradeSign(LOWEST), _requiredGradeExec(LOWEST) { }
+
+Form::Form( const Form &f ):
+	_name(f.getName() + "_copy"), _isSigned(f.getIsSigned()), _requiredGradeSign(f.getRequiredGradeSign()), _requiredGradeExec(f.getRequiredGradeExec()) { }
+
+Form::~Form( void ) { std::cout << "<FORM> Destructor called" << std::endl; }
+
+Form &Form::operator=( const Form &f ) {
+	if (this == &f)
+		return (*this);
+	this->_isSigned = f.getIsSigned();
+	return (*this);
+}
+
 Form::Form( const std::string &name, const int &gradeRequiredSign, const int &gradeRequiredExec ):
 _name(name), _isSigned(false), _requiredGradeSign(gradeRequiredSign), _requiredGradeExec(gradeRequiredExec)
 {
-	if (gradeRequiredSign > 150 || gradeRequiredExec > 150)
+	if (gradeRequiredSign > LOWEST || gradeRequiredExec > LOWEST)
 		throw GradeTooLowException();
-	else if (gradeRequiredSign < 1 || gradeRequiredExec < 1)
+	else if (gradeRequiredSign < HIGHEST || gradeRequiredExec < HIGHEST)
 		throw GradeTooHighException();
 }
 
 void Form::beSigned( const Bureaucrat &b ) {
-	if (b.getGrade() < this->_requiredGradeSign)
+	if (b.getGrade() > this->_requiredGradeSign)
 		throw GradeTooLowException();
 	if (this->_isSigned == false)
 	{
 		this->_isSigned = true;
-		
+		std::cout << b.getName() << " signed " << this->getName() << std::endl;
 	}
+	else
+		std::cout << this->getName() << " is already signed." << std::endl;
 }
 
 //

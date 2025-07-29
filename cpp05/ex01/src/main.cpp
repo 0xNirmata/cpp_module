@@ -4,15 +4,25 @@
 #include "Form.hpp"
 
 int	main( void ) {
-	Form form1("classified files", 10, 100);
 
-	std::cout << "Is " << form1.getName() << "signed ? " << (form1.getIsSigned() == 1 ? "Yes" : "No")
-	<< ", What is the grade required to sign it ? " << form1.getRequiredGradeSign()
-	<< " and what is the grade required to execute it ? " << form1.getRequiredGradeExec() << std::endl;
-
-	std::cout << "\n\n" << std::endl;
+	std::cout << " **** FIRST PART **** \n" << std::endl;
+	Form form1("classified files", 25, 100);
+	Form *form2;
+	const Bureaucrat mike("mike", 10);
 
 	std::cout << form1 << std::endl;
+
+	form1.beSigned(mike);
+
+	form1.beSigned(mike);
+
+	form2 = &form1;
+
+	std::cout << "\n\n **** SECOND PART *** \n" << std::endl;
+	std::cout << *form2 << std::endl;
+
+	// END
+	std::cout << "\n" << std::endl;
 
 	return (0);
 }
