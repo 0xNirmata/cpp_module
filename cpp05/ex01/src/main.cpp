@@ -10,5 +10,9 @@ int	main( void ) {
 	<< ", What is the grade required to sign it ? " << form1.getRequiredGradeSign()
 	<< " and what is the grade required to execute it ? " << form1.getRequiredGradeExec() << std::endl;
 
+	std::cout << "\n\n" << std::endl;
+
+	std::cout << form1 << std::endl;
+
 	return (0);
 }

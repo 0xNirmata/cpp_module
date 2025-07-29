@@ -49,3 +49,10 @@ const char *Form::GradeTooLowException::what( void ) const throw() {
 const char *Form::GradeTooHighException::what( void ) const throw() {
 	return ("Error: Grade too high.");
 }
+
+std::ostream &operator<<( std::ostream &os, const Form &f ) {
+	os << "Form name: " << f.getName() << "\nIs it signed: " << (f.getIsSigned() == true ? "Yes" : "No")
+		<< "\nRequired grade to sign: " << f.getRequiredGradeSign() << "\nRequired grade to execute: "
+		<< f.getRequiredGradeExec() << std::endl;
+	return (os);
+}
