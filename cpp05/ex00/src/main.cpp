@@ -3,6 +3,13 @@
 #include "Bureaucrat.hpp"
 
 int	main( void ) {
+	// Constructor by copy tests
+	const Bureaucrat test;
+	const Bureaucrat test1(test);
+
+	std::cout << test << std::endl;
+	std::cout << test1 << std::endl;
+
 	// ERROR HANDLING
 	std::cout << "Try create an object with grade 151 : " << std::endl;
 	try {

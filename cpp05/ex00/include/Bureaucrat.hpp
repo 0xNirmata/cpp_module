@@ -13,8 +13,13 @@ class Bureaucrat {
 		int _grade;
 
 	public:
-		Bureaucrat( const std::string &name, const int &grade );
+		// CANONICAL FORM
+		Bureaucrat( void );
+		Bureaucrat( const Bureaucrat &b );
 		~Bureaucrat ( void );
+		Bureaucrat &operator=( const Bureaucrat &b );
+
+		Bureaucrat( const std::string &name, const int &grade );
 
 		// GETTERS
 		std::string getName( void ) const;

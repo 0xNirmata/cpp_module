@@ -1,27 +1,33 @@
 #include "Bureaucrat.hpp"
 
-/* EXCEPTIONS */
-const char *Bureaucrat::GradeTooLowException::what( void ) const throw() {
-	return ("Error: Grade too low.");
-}
-
-const char *Bureaucrat::GradeTooHighException::what( void ) const throw() {
-	return ("Error: Grade too high.");
-}
-
 /**
  *? Constructors / Destructors
 */
+Bureaucrat::Bureaucrat( void ): _name("default"), _grade(150) { }
+
+Bureaucrat::Bureaucrat( const Bureaucrat &b ): _name(b.getName() + "_copy") {
+	if (this == &b)
+		return ;
+	*this = b;
+}
+
+Bureaucrat::~Bureaucrat( void ) {
+	std::cout << "Destructor called" << std::endl;
+}
+
+Bureaucrat &Bureaucrat::operator=( const Bureaucrat &b ) {
+	if (this == &b)
+		return (*this);
+	this->_grade = b.getGrade();
+	return (*this);
+}
+
 Bureaucrat::Bureaucrat( const std::string &name, const int &grade ): _name(name) {
 	if (grade > LOWEST)
 		throw GradeTooHighException();
 	if (grade < HIGHEST)
 		throw GradeTooLowException();
 	this->_grade = grade;
-}
-
-Bureaucrat::~Bureaucrat( void ) {
-	std::cout << "Destructor called" << std::endl;
 }
 
 /**
@@ -47,6 +53,15 @@ void Bureaucrat::decrementGrade( void ) {
 		this->_grade = 150, throw GradeTooLowException();
 	else if (this->_grade < 1)
 		this->_grade = 1, throw GradeTooHighException();
+}
+
+/* EXCEPTIONS */
+const char *Bureaucrat::GradeTooLowException::what( void ) const throw() {
+	return ("Error: Grade too low.");
+}
+
+const char *Bureaucrat::GradeTooHighException::what( void ) const throw() {
+	return ("Error: Grade too high.");
 }
 
 std::ostream &operator<<( std::ostream &os, const Bureaucrat &b ) {
