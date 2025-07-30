@@ -8,7 +8,7 @@
 
 class AForm;
 
-class ShrubberyCreationForm : AForm {
+class ShrubberyCreationForm : public AForm {
 	private:
 		const std::string _target;
 
@@ -19,4 +19,6 @@ class ShrubberyCreationForm : AForm {
 		ShrubberyCreationForm &operator=( const ShrubberyCreationForm &s );
 
 		ShrubberyCreationForm( const std::string &targ );
+
+		void execute( const Bureaucrat &b ) const;
 };
