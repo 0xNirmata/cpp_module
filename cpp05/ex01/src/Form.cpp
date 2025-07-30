@@ -19,14 +19,14 @@ Form::Form( const std::string &name, const int &gradeRequiredSign, const int &gr
 _name(name), _isSigned(false), _requiredGradeSign(gradeRequiredSign), _requiredGradeExec(gradeRequiredExec)
 {
 	if (gradeRequiredSign > LOWEST || gradeRequiredExec > LOWEST)
-		throw Form::GradeTooLowException();
+		throw GradeTooLowException();
 	else if (gradeRequiredSign < HIGHEST || gradeRequiredExec < HIGHEST)
-		throw Form::GradeTooHighException();
+		throw GradeTooHighException();
 }
 
 void Form::beSigned( Bureaucrat &b ) {
 	if (b.getGrade() > this->_requiredGradeSign)
-		throw Form::GradeTooLowException();
+		throw GradeTooLowException();
 	if (this->_isSigned == false)
 	{
 		this->_isSigned = true;
