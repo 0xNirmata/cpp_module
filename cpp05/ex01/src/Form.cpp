@@ -19,14 +19,14 @@ Form::Form( const std::string &name, const int &gradeRequiredSign, const int &gr
 _name(name), _isSigned(false), _requiredGradeSign(gradeRequiredSign), _requiredGradeExec(gradeRequiredExec)
 {
 	if (gradeRequiredSign > LOWEST || gradeRequiredExec > LOWEST)
-		throw GradeTooLowException();
+		throw Form::GradeTooLowException();
 	else if (gradeRequiredSign < HIGHEST || gradeRequiredExec < HIGHEST)
-		throw GradeTooHighException();
+		throw Form::GradeTooHighException();
 }
 
-void Form::beSigned( const Bureaucrat &b ) {
+void Form::beSigned( Bureaucrat &b ) {
 	if (b.getGrade() > this->_requiredGradeSign)
-		throw GradeTooLowException();
+		throw Form::GradeTooLowException();
 	if (this->_isSigned == false)
 	{
 		this->_isSigned = true;
@@ -56,6 +56,13 @@ int Form::getRequiredGradeExec( void ) const {
 	return (this->_requiredGradeExec);
 }
 
+std::ostream &operator<<( std::ostream &os, const Form &f ) {
+	os << "Form name: " << f.getName() << "\nIs it signed: " << (f.getIsSigned() == true ? "Yes" : "No")
+		<< "\nRequired grade to sign: " << f.getRequiredGradeSign() << "\nRequired grade to execute: "
+		<< f.getRequiredGradeExec() << std::endl;
+	return (os);
+}
+
 //
 //* EXCEPTIONS
 //
@@ -65,11 +72,4 @@ const char *Form::GradeTooLowException::what( void ) const throw() {
 
 const char *Form::GradeTooHighException::what( void ) const throw() {
 	return ("Error: Grade too high.");
-}
-
-std::ostream &operator<<( std::ostream &os, const Form &f ) {
-	os << "Form name: " << f.getName() << "\nIs it signed: " << (f.getIsSigned() == true ? "Yes" : "No")
-		<< "\nRequired grade to sign: " << f.getRequiredGradeSign() << "\nRequired grade to execute: "
-		<< f.getRequiredGradeExec() << std::endl;
-	return (os);
 }

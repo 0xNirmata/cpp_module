@@ -6,6 +6,8 @@
 
 #include "Bureaucrat.hpp"
 
+class Bureaucrat;
+
 class Form {
 	private:
 		const std::string _name;
@@ -21,7 +23,7 @@ class Form {
 
 		Form( const std::string &name, const int &gradeRequiredSign, const int &gradeRequiredExec );
 
-		void beSigned( const Bureaucrat &b );
+		void beSigned( Bureaucrat &b );
 
 		//
 		//* GETTERS
@@ -34,12 +36,11 @@ class Form {
 		//
 		//* EXCEPTIONS
 		//
-		class GradeTooLowException {
+		class GradeTooLowException : public std::exception {
 			public:
 				const char *what( void ) const throw();
 		};
-
-		class GradeTooHighException {
+		class GradeTooHighException : public std::exception {
 			public:
 				const char *what( void ) const throw();
 		};

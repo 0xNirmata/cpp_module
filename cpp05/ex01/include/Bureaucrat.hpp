@@ -4,6 +4,10 @@
 #include <iostream>
 #include <string>
 
+#include "Form.hpp"
+
+class Form;
+
 #define LOWEST	150
 #define HIGHEST	1
 
@@ -20,6 +24,8 @@ class Bureaucrat {
 		Bureaucrat &operator=( const Bureaucrat &b );
 
 		Bureaucrat( const std::string &name, const int &grade );
+
+		void signForm( Form &f );
 
 		// GETTERS
 		std::string getName( void ) const;

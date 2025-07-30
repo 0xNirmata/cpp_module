@@ -28,6 +28,10 @@ Bureaucrat::Bureaucrat( const std::string &name, const int &grade ): _name(name)
 	this->_grade = grade;
 }
 
+void Bureaucrat::signForm( Form &f ) {
+	f.beSigned(*this);
+}
+
 /**
  * ? GETTERS
 */
