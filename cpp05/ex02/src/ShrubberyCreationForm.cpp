@@ -23,38 +23,19 @@ void ShrubberyCreationForm::execute( const Bureaucrat &b ) {
 
 	std::ofstream file(this->getTarget().append("_shrubbery").c_str());
 
-		file <<
-			"         v" << std::endl <<
-			"        >X<" << std::endl <<
-			"         A" << std::endl <<
-			"        d$b" << std::endl <<
-			"      .d\\$$b." << std::endl <<
-			"    .d$i$$\\$$b." << std::endl <<
-			"       d$$@b" << std::endl <<
-			"      d\\$$$ib" << std::endl <<
-			"    .d$$$\\$$$b" << std::endl <<
-			"  .d$$@$$$$\\$$ib." << std::endl <<
-			"      d$$i$$b" << std::endl <<
-			"     d\\$$$$@$b" << std::endl <<
-			"  .d$@$$\\$$$$$@b." << std::endl <<
-			".d$$$$i$$$\\$$$$$$b." << std::endl <<
-			"        ###" << std::endl <<
-			"        ###" << std::endl <<
-			"        ###" << std::endl <<
-
-"              v .   ._, |_  .,"
-"           `-._\/  .  \ /    |/_"
-"               \\  _\, y | \//"
-"         _\_.___\\, \\/ -.\||"
-"           `7-,--.`._||  / / ,"
-"           /'     `-. `./ / |/_.'"
-"                     |    |//"
-"                     |_    /"
-"                     |-   |"
-"                     |   =|"
-"                     |    |"
-"--------------------/ ,  . \--------._"
-		std::endl;
+	file << "              v .   ._, |_  .," << std::endl
+			<< "           `-._\\/  .  \\ /    |/_" << std::endl
+			<< "               \\\\  _\\, y | \\\\" << std::endl
+			<< "         _\\_.___\\\\, \\/ -\\.||" << std::endl
+			<< "           `7-,--.`._||  / / ," << std::endl
+			<< "           /'     `-. `./ / |/_.'" << std::endl
+			<< "                     |    |//" << std::endl
+			<< "                     |_    /" << std::endl
+			<< "                     |-   |" << std::endl
+			<< "                     |   =|" << std::endl
+			<< "                     |    |" << std::endl
+			<< "--------------------/ ,  . \\--------._" << std::endl
+			<< std::endl;
 
 	std::cout << "Excecuted successfully\n" << std::endl;
 	file.close();
