@@ -18,13 +18,13 @@ class AForm {
 	public:
 		AForm( void );
 		AForm( const AForm &f );
-		~AForm( void );
+		virtual ~AForm( void );
 		AForm &operator=( const AForm &f );
 
 		AForm( const std::string &name, const int &gradeRequiredSign, const int &gradeRequiredExec );
 
 		void beSigned( Bureaucrat &b );
-		virtual void execute( const Bureaucrat &executor ) const = 0;
+		virtual void execute( const Bureaucrat &executor ) = 0;
 
 		//
 		//* GETTERS/SETTERS

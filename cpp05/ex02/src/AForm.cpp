@@ -24,6 +24,10 @@ _name(name), _isSigned(false), _requiredGradeSign(gradeRequiredSign), _requiredG
 		throw GradeTooHighException();
 }
 
+void AForm::setIsSigned( bool b ) {
+	this->_isSigned = b;
+}
+
 void AForm::beSigned( Bureaucrat &b ) {
 	if (b.getGrade() > this->_requiredGradeSign)
 		throw GradeTooLowException();
