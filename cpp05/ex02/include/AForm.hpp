@@ -27,12 +27,14 @@ class AForm {
 		virtual void execute( const Bureaucrat &executor ) const = 0;
 
 		//
-		//* GETTERS
+		//* GETTERS/SETTERS
 		//
 		std::string getName( void ) const;
 		bool getIsSigned( void ) const;
 		int getRequiredGradeSign( void ) const;
 		int getRequiredGradeExec( void ) const;
+
+		void setIsSigned( bool sign );
 
 		//
 		//* EXCEPTIONS
@@ -44,6 +46,9 @@ class AForm {
 		class GradeTooHighException : public std::exception {
 			public:
 				const char *what( void ) const throw();
+		};
+		class FormNotSignedException : public std::exception {
+			const char *what( void ) const throw();
 		};
 };
 

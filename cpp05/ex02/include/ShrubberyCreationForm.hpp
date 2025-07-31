@@ -1,12 +1,15 @@
 #pragma once
 
 #include <string>
+#include <fstream>
 #include <iostream>
 #include <exception>
 
 #include "AForm.hpp"
+#include "Bureaucrat.hpp"
 
 class AForm;
+class Bureaucrat;
 
 class ShrubberyCreationForm : public AForm {
 	private:
@@ -20,5 +23,10 @@ class ShrubberyCreationForm : public AForm {
 
 		ShrubberyCreationForm( const std::string &targ );
 
-		void execute( const Bureaucrat &b ) const;
+		void execute( const Bureaucrat &b );
+
+		//
+		//* GETTERS/SETTERS
+		//
+		std::string getTarget( void ) const;
 };

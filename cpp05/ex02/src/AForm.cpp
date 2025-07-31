@@ -73,3 +73,7 @@ const char *AForm::GradeTooLowException::what( void ) const throw() {
 const char *AForm::GradeTooHighException::what( void ) const throw() {
 	return ("Error: Grade too high.");
 }
+
+const char *AForm::FormNotSignedException::what( void ) const throw() {
+	return ("Error: this form is not signed, couldnt execute.");
+}
