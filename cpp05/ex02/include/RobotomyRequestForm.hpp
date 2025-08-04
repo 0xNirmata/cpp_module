@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cmath>
 #include <string>
 #include <iostream>
 #include <exception>
@@ -16,10 +17,18 @@ class RobotomyRequestForm : public AForm {
 		~RobotomyRequestForm( void );
 		RobotomyRequestForm &operator=( const RobotomyRequestForm &r );
 
+		RobotomyRequestForm( const std::string &targ );
+
+		void execute( const Bureaucrat &b );
+
 		//
 		//* GETTER/SETTER
 		//
 		std::string getTarget( void ) const;
+
+		class RobotomyFailedException : public std::exception {
+			const char *what( void ) const throw();
+		};
 };
 
-std::ostream &operator<<( std::ostream os, const RobotomyRequestForm &r );
+std::ostream &operator<<( std::ostream &os, const RobotomyRequestForm &r );

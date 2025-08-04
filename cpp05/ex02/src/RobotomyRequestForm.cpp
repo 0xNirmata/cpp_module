@@ -13,8 +13,27 @@ RobotomyRequestForm &RobotomyRequestForm::operator=( const RobotomyRequestForm &
 	return (*this);
 }
 
+RobotomyRequestForm::RobotomyRequestForm( const std::string &targ ): AForm("RobotomyRequestForm", 72, 45), _target(targ) { }
+
+void RobotomyRequestForm::execute( const Bureaucrat &b ) {
+	if (b.getGrade() > this->getRequiredGradeExec())
+		throw GradeTooLowException();
+	if (this->getIsSigned() == false)
+		throw FormNotSignedException();
+	for (int i = 0; i < 3; i++)
+		std::cout << "Drilling noise ............." << std::endl;
+	if (rand() % 2 == 1)
+		std::cout << "Beeep Be Be Beeeee Beeeeeeeep. " << getName() << " has been robotomized successfully!\n" << std::endl;
+	else
+		throw RobotomyFailedException();
+}
+
 std::string RobotomyRequestForm::getTarget( void ) const {
 	return (this->_target);
+}
+
+const char *RobotomyRequestForm::RobotomyFailedException::what( void ) const throw() {
+	return ("Error: Robotomy failed");
 }
 
 std::ostream &operator<<( std::ostream &os, const RobotomyRequestForm &r ) {

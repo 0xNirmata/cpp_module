@@ -23,7 +23,9 @@ void ShrubberyCreationForm::execute( const Bureaucrat &b ) {
 
 	std::ofstream file(this->getTarget().append("_shrubbery").c_str());
 
-	file << "              v .   ._, |_  .," << std::endl
+	if (file)
+	{
+		file << "              v .   ._, |_  .," << std::endl
 			<< "           `-._\\/  .  \\ /    |/_" << std::endl
 			<< "               \\\\  _\\, y | \\\\" << std::endl
 			<< "         _\\_.___\\\\, \\/ -\\.||" << std::endl
@@ -37,8 +39,11 @@ void ShrubberyCreationForm::execute( const Bureaucrat &b ) {
 			<< "--------------------/ ,  . \\--------._" << std::endl
 			<< std::endl;
 
-	std::cout << "Excecuted successfully\n" << std::endl;
-	file.close();
+		std::cout << "Excecuted successfully\n" << std::endl;
+		file.close();
+	}
+	else
+		throw OpenFileException();
 }
 
 //
@@ -46,6 +51,10 @@ void ShrubberyCreationForm::execute( const Bureaucrat &b ) {
 //
 std::string ShrubberyCreationForm::getTarget( void ) const {
 	return (this->_target);
+}
+
+const char *ShrubberyCreationForm::OpenFileException::what( void ) const throw()	 {
+	return ("Error: Could not open or write the file");
 }
 
 std::ostream &operator<<( std::ostream &os, const ShrubberyCreationForm &s ) {

@@ -29,6 +29,10 @@ class ShrubberyCreationForm : public AForm {
 		//* GETTERS/SETTERS
 		//
 		std::string getTarget( void ) const;
+
+		class OpenFileException : public std::exception {
+			const char *what( void ) const throw();
+		};
 };
 
 std::ostream &operator<<( std::ostream &os, const ShrubberyCreationForm &s );
