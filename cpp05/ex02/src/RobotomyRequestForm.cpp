@@ -26,6 +26,7 @@ void RobotomyRequestForm::execute( const Bureaucrat &b ) {
 		std::cout << "Beeep Be Be Beeeee Beeeeeeeep. " << getName() << " has been robotomized successfully!\n" << std::endl;
 	else
 		throw RobotomyFailedException();
+	std::cout << b.getName() << " executed " << this->getName() << std::endl;
 }
 
 std::string RobotomyRequestForm::getTarget( void ) const {

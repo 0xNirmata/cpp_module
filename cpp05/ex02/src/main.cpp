@@ -4,6 +4,7 @@
 #include "Bureaucrat.hpp"
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
 
 int	main( void ) {
 	{
@@ -111,6 +112,64 @@ int	main( void ) {
 
 		try {
 			scf.execute(lisa);
+		} catch( const std::exception &e ) {
+			std::cerr << e.what() << "\n";
+		}
+		std::cout << "\n" << std::endl;
+	}
+
+	{
+		std::cout << " **** PresidentialPardonForm PART **** \n\n" << std::endl;
+
+		Bureaucrat ethan("ethan", 80);
+		Bureaucrat leo("leo", 25);
+		Bureaucrat clarence("clarence", 4);
+		PresidentialPardonForm scf("garry");
+
+		std::cout << scf << std::endl;
+		std::cout << ethan << "\nethan will try to sign ( exception grade to low expected ).\n" << std::endl;
+
+		try {
+			ethan.signForm(scf);
+		} catch( const std::exception &e ) {
+			std::cerr << e.what() << "\n\n";
+		}
+
+		std::cout << "\n" << std::endl;
+
+		std::cout << "********************************************************\n" << std::endl;
+
+		std::cout << scf << std::endl;
+		std::cout << leo << "\nleo will try to sign -> excetute ( exception grade to low expected ).\n" << std::endl;
+
+		try {
+			scf.beSigned(leo);
+			scf.execute(leo);
+		} catch( const std::exception &e ) {
+			std::cerr << e.what() << "\n\n";
+		}
+
+		std::cout << "\n" << std::endl;
+
+		std::cout << "********************************************************\n" << std::endl;
+
+		std::cout << scf << std::endl;
+		std::cout << clarence << "\nclarence will try to sign -> excetute ( exception already signed expected ).\n" << std::endl;
+
+		try {
+			scf.beSigned(clarence);
+			scf.execute(clarence);
+		} catch( const std::exception &e ) {
+			std::cerr << e.what() << "\n\n";
+		}
+
+		std::cout << "********************************************************\n" << std::endl;
+
+		std::cout << scf << std::endl;
+		std::cout << clarence << "\nclarence will try to excetute ( no exception expected ).\n" << std::endl;
+
+		try {
+			scf.execute(clarence);
 		} catch( const std::exception &e ) {
 			std::cerr << e.what() << "\n";
 		}

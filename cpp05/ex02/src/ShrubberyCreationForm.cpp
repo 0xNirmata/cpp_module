@@ -39,7 +39,7 @@ void ShrubberyCreationForm::execute( const Bureaucrat &b ) {
 			<< "--------------------/ ,  . \\--------._" << std::endl
 			<< std::endl;
 
-		std::cout << "Excecuted successfully\n" << std::endl;
+		std::cout << b.getName() << " executed " << this->getName() << std::endl;
 		file.close();
 	}
 	else
