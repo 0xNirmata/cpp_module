@@ -13,28 +13,34 @@ Intern &Intern::operator=( const Intern &i ) {
 	return (*this);
 }
 
+static AForm *makeShrubberForm( const std::string &target) { return (new ShrubberyCreationForm(target)); }
+static AForm *makeRobotomyForm( const std::string &target) { return (new RobotomyRequestForm(target)); }
+static AForm *makePresidentialForm( const std::string &target) { return (new PresidentialPardonForm(target)); }
+
+
 AForm *Intern::makeForm( const std::string &fname, const std::string &target ) {
-	int i = 0;
+
 	std::string const formsName[3] = {
 		"ShrubberyCreationForm",
 		"RobotomyRequestForm",
 		"PresidentialPardonForm"
 	};
 
-	while (i < 3 && formsName[i] != fname)
-		i++;
+	AForm *(*tab[])(const std::string &target) = {
+		&makeShrubberForm,
+		&makeRobotomyForm,
+		&makePresidentialForm
+	};
 
-	switch (i)
-	{
-	case 0:
-		return (new ShrubberyCreationForm(target));
-	case 1:
-		return (new RobotomyRequestForm(target));
-	case 2:
-		return (new PresidentialPardonForm(target));
-	default:
-		throw FormNotFoundException();
+	for (int i = 0; i < 3; i++) {
+		if (fname == formsName[i])
+		{
+			std::cout << "Intern create " << fname << std::endl;
+			return (tab[i](target));
+		}
 	}
+	throw FormNotFoundException();
+	return (0);
 }
 
 const char *Intern::FormNotFoundException::what( void ) const throw() {
