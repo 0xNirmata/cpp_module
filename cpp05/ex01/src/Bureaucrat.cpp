@@ -3,15 +3,18 @@
 /**
  *? Constructors / Destructors
 */
-Bureaucrat::Bureaucrat( void ): _name("default"), _grade(LOWEST) { }
+Bureaucrat::Bureaucrat( void ): _name("default"), _grade(LOWEST) { std::cout << "<Bureaucreate> Default constructor called" << std::endl; }
 
 Bureaucrat::Bureaucrat( const Bureaucrat &b ): _name(b.getName() + "_copy") {
+	std::cout << "<Bureaucrate> Copy constructor called" << std::endl;
 	if (this == &b)
 		return ;
 	*this = b;
 }
 
-Bureaucrat::~Bureaucrat( void ) { std::cout << "<BUREAUCRAT> Destructor called" << std::endl; }
+Bureaucrat::~Bureaucrat( void ) {
+	std::cout << "<Bureaucrate> Destructor called" << std::endl;
+}
 
 Bureaucrat &Bureaucrat::operator=( const Bureaucrat &b ) {
 	if (this == &b)
@@ -21,6 +24,7 @@ Bureaucrat &Bureaucrat::operator=( const Bureaucrat &b ) {
 }
 
 Bureaucrat::Bureaucrat( const std::string &name, const int &grade ): _name(name) {
+	std::cout << "<bureaucrate> Overloaded constructor called" << std::endl;
 	if (grade > LOWEST)
 		throw GradeTooHighException();
 	if (grade < HIGHEST)
@@ -29,7 +33,11 @@ Bureaucrat::Bureaucrat( const std::string &name, const int &grade ): _name(name)
 }
 
 void Bureaucrat::signForm( Form &f ) {
-	f.beSigned(*this);
+	try {
+		f.beSigned(*this);
+	} catch ( const std::exception &e ) {
+		std::cout << this->getName() << " couldn't sign " << f.getName() << " because " << e.what() << std::endl;
+	}
 }
 
 /**

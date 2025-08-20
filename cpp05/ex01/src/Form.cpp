@@ -1,10 +1,10 @@
 #include "Form.hpp"
 
 Form::Form( void ):
-	_name("default"), _isSigned(false), _requiredGradeSign(LOWEST), _requiredGradeExec(LOWEST) { }
+	_name("default"), _isSigned(false), _requiredGradeSign(LOWEST), _requiredGradeExec(LOWEST) { std::cout << "<Form> Default constructor called" << std::endl; }
 
 Form::Form( const Form &f ):
-	_name(f.getName() + "_copy"), _isSigned(f.getIsSigned()), _requiredGradeSign(f.getRequiredGradeSign()), _requiredGradeExec(f.getRequiredGradeExec()) { }
+	_name(f.getName() + "_copy"), _isSigned(f.getIsSigned()), _requiredGradeSign(f.getRequiredGradeSign()), _requiredGradeExec(f.getRequiredGradeExec()) { std::cout << "<Form> Copy construtor called" << std::endl; }
 
 Form::~Form( void ) { std::cout << "<FORM> Destructor called" << std::endl; }
 
@@ -18,6 +18,7 @@ Form &Form::operator=( const Form &f ) {
 Form::Form( const std::string &name, const int &gradeRequiredSign, const int &gradeRequiredExec ):
 _name(name), _isSigned(false), _requiredGradeSign(gradeRequiredSign), _requiredGradeExec(gradeRequiredExec)
 {
+	std::cout << "<Form> Overloaded constructor called" << std::endl;
 	if (gradeRequiredSign > LOWEST || gradeRequiredExec > LOWEST)
 		throw GradeTooLowException();
 	else if (gradeRequiredSign < HIGHEST || gradeRequiredExec < HIGHEST)
