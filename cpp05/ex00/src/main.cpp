@@ -19,6 +19,8 @@ int	main( void ) {
 		std::cerr << e.what() << '\n';
 	}
 
+	std::cout << std::endl;
+
 	std::cout << "Try create an object with grade 0 : " << std::endl;
 	try {
 		Bureaucrat("Michel", 0);
@@ -26,6 +28,8 @@ int	main( void ) {
 	catch(const std::exception &e) {
 		std::cerr << e.what() << "\n";
 	}
+
+	std::cout << std::endl;
 
 	// WITH NO ERRORS
 	Bureaucrat mickaela("Mickaela", 1);
@@ -44,6 +48,8 @@ int	main( void ) {
 		std::cerr << e.what() << "\n";
 	}
 
+	std::cout << std::endl;
+
 	std::cout << "\nAfter incrementation: " << mickaela << std::endl;
 
 	try {
@@ -52,6 +58,8 @@ int	main( void ) {
 	catch (const std::exception &e) {
 		std::cerr << e.what() << "\n";
 	}
+
+	std::cout << std::endl;
 
 	std::cout << "\nAfter decrementation: " << mickaela << std::endl;
 
@@ -68,6 +76,8 @@ int	main( void ) {
 		std::cerr << e.what() << "\n";
 	}
 
+	std::cout << std::endl;
+
 	std::cout << "\nAfter incrementation: " << louis << std::endl;
 
 	try {
@@ -77,6 +87,8 @@ int	main( void ) {
 		std::cerr << e.what() << "\n";
 	}
 
+	std::cout << std::endl;
+
 	std::cout << "\nAfter decrementation: " << louis << std::endl;
 
 	try {
@@ -85,6 +97,8 @@ int	main( void ) {
 	catch (const std::exception &e) {
 		std::cerr << e.what() << "\n";
 	}
+
+	std::cout << std::endl;
 
 	std::cout << "\nAfter second decrementation: " << louis << std::endl;
 
