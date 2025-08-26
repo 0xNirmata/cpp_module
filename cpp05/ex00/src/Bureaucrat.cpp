@@ -35,8 +35,8 @@ Bureaucrat::Bureaucrat( const std::string &name, const int &grade ): _name(name)
 /**
  * ? GETTERS
 */
-std::string Bureaucrat::getName( void ) const { return (_name); }
-int Bureaucrat::getGrade( void ) const { return (_grade); }
+std::string Bureaucrat::getName( void ) const { return (this->_name); }
+int Bureaucrat::getGrade( void ) const { return (this->_grade); }
 
 /**
  * ? INCREMENT/DECREMENT
@@ -60,11 +60,11 @@ void Bureaucrat::decrementGrade( void ) {
 
 /* EXCEPTIONS */
 const char *Bureaucrat::GradeTooLowException::what( void ) const throw() {
-	return ("Error: Grade too low.");
+	return ("Grade too low.");
 }
 
 const char *Bureaucrat::GradeTooHighException::what( void ) const throw() {
-	return ("Error: Grade too high.");
+	return ("Grade too high.");
 }
 
 std::ostream &operator<<( std::ostream &os, const Bureaucrat &b ) {
