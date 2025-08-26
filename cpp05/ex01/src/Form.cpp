@@ -38,7 +38,7 @@ void Form::beSigned( Bureaucrat &b ) {
 }
 
 //
-//* GETTERS
+//* GETTERS/SETTERS
 //
 
 std::string Form::getName( void ) const {
@@ -57,6 +57,11 @@ int Form::getRequiredGradeExec( void ) const {
 	return (this->_requiredGradeExec);
 }
 
+void Form::setIsSigned( const bool &b ) {
+	this->_isSigned = b;
+}
+
+
 std::ostream &operator<<( std::ostream &os, const Form &f ) {
 	os << "Form name: " << f.getName() << "\nIs it signed: " << (f.getIsSigned() == true ? "Yes" : "No")
 		<< "\nRequired grade to sign: " << f.getRequiredGradeSign() << "\nRequired grade to execute: "
@@ -68,9 +73,9 @@ std::ostream &operator<<( std::ostream &os, const Form &f ) {
 //* EXCEPTIONS
 //
 const char *Form::GradeTooLowException::what( void ) const throw() {
-	return ("Error: Grade too low.");
+	return ("Grade too low.");
 }
 
 const char *Form::GradeTooHighException::what( void ) const throw() {
-	return ("Error: Grade too high.");
+	return ("Grade too high.");
 }

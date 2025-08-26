@@ -25,7 +25,7 @@ _name(name), _isSigned(false), _requiredGradeSign(gradeRequiredSign), _requiredG
 		throw GradeTooHighException();
 }
 
-void AForm::setIsSigned( bool b ) {
+void AForm::setIsSigned( const bool &b ) {
 	this->_isSigned = b;
 }
 
@@ -72,13 +72,13 @@ std::ostream &operator<<( std::ostream &os, const AForm &f ) {
 //* EXCEPTIONS
 //
 const char *AForm::GradeTooLowException::what( void ) const throw() {
-	return ("Error: Grade too low.");
+	return ("Grade too low.");
 }
 
 const char *AForm::GradeTooHighException::what( void ) const throw() {
-	return ("Error: Grade too high.");
+	return ("Grade too high.");
 }
 
 const char *AForm::FormNotSignedException::what( void ) const throw() {
-	return ("Error: this form is not signed, couldnt execute.");
+	return ("this form is not signed, couldnt execute.");
 }
