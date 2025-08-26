@@ -18,7 +18,7 @@ class PresidentialPardonForm : public AForm {
 
 		PresidentialPardonForm( const std::string &targ );
 
-		void execute( const Bureaucrat &b );
+		void execute( Bureaucrat const &b ) const;
 
 		//
 		//* GETTER/SETTER

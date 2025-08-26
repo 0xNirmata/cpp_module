@@ -15,7 +15,7 @@ ShrubberyCreationForm &ShrubberyCreationForm::operator=( const ShrubberyCreation
 
 ShrubberyCreationForm::ShrubberyCreationForm( const std::string &targ ): AForm("ShrubberyCreationForm", 145, 137), _target(targ) { }
 
-void ShrubberyCreationForm::execute( const Bureaucrat &b ) {
+void ShrubberyCreationForm::execute( Bureaucrat const &b ) const {
 	if (this->getIsSigned() == false)
 		throw FormNotSignedException();
 	else if (b.getGrade() > this->getRequiredGradeExec())

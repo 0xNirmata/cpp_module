@@ -23,7 +23,8 @@ class ShrubberyCreationForm : public AForm {
 
 		ShrubberyCreationForm( const std::string &targ );
 
-		void execute( const Bureaucrat &b );
+		void execute( Bureaucrat const &b ) const;
+
 
 		//
 		//* GETTERS/SETTERS

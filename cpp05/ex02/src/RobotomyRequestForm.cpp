@@ -15,7 +15,7 @@ RobotomyRequestForm &RobotomyRequestForm::operator=( const RobotomyRequestForm &
 
 RobotomyRequestForm::RobotomyRequestForm( const std::string &targ ): AForm("RobotomyRequestForm", 72, 45), _target(targ) { }
 
-void RobotomyRequestForm::execute( const Bureaucrat &b ) {
+void RobotomyRequestForm::execute( Bureaucrat const &b ) const {
 	if (b.getGrade() > this->getRequiredGradeExec())
 		throw GradeTooLowException();
 	if (this->getIsSigned() == false)

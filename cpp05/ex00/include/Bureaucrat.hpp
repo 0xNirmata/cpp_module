@@ -24,6 +24,7 @@ class Bureaucrat {
 		// GETTERS
 		std::string getName( void ) const;
 		int getGrade( void ) const;
+		void setGrade( const int &ngrade );
 
 		// INCREMENTATION FUNCTIONS
 		void incrementGrade( void );

@@ -19,7 +19,9 @@ class RobotomyRequestForm : public AForm {
 
 		RobotomyRequestForm( const std::string &targ );
 
-		void execute( const Bureaucrat &b );
+		void execute( Bureaucrat const &b ) const;
+
+
 
 		//
 		//* GETTER/SETTER

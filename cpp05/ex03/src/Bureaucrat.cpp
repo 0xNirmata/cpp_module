@@ -32,6 +32,10 @@ void Bureaucrat::signForm( AForm &f ) {
 	f.beSigned(*this);
 }
 
+void Bureaucrat::executeForm( AForm const &f ) const {
+	f.execute(*this);
+}
+
 /**
  * ? GETTERS
 */
@@ -41,20 +45,20 @@ int Bureaucrat::getGrade( void ) const { return (_grade); }
 /**
  * ? INCREMENT/DECREMENT
 */
+void Bureaucrat::setGrade( const int &ngrade ) {
+	if (ngrade < HIGHEST)
+		throw GradeTooHighException();
+	else if (ngrade > LOWEST)
+		throw GradeTooLowException();
+	this->_grade = ngrade;
+}
+
 void Bureaucrat::incrementGrade( void ) {
-	this->_grade--;
-	if (this->_grade > LOWEST)
-		this->_grade = LOWEST, throw GradeTooLowException();
-	else if (this->_grade < HIGHEST)
-		this->_grade = HIGHEST, throw GradeTooHighException();
+	setGrade(this->_grade - 1);
 }
 
 void Bureaucrat::decrementGrade( void ) {
-	this->_grade++;
-	if (this->_grade > LOWEST)
-		this->_grade = LOWEST, throw GradeTooLowException();
-	else if (this->_grade < HIGHEST)
-		this->_grade = HIGHEST, throw GradeTooHighException();
+		setGrade(this->_grade + 1);
 }
 
 /* EXCEPTIONS */

@@ -8,6 +8,29 @@
 
 int	main( void ) {
 	{
+		std::cout << " **** Bureaucrat execute PART **** " << std::endl;
+
+		Bureaucrat tuyo("tuyo", 1);
+		ShrubberyCreationForm first("demi");
+
+		std::cout << std::endl;
+
+		std::cout << "Test bureaucrat.executeForm() ( no execption expected )" << std::endl;
+		std::cout << tuyo << std::endl;
+		try {
+			tuyo.signForm(first);
+			tuyo.executeForm(first);
+		} catch ( const std::exception &e ) {
+			std::cerr << e.what() << "\n";
+		}
+
+		std::cout << std::endl;
+
+	}
+
+	std::cout << std::endl;
+
+	{
 		std::cout << " **** ShrubberyCreationForm PART **** " << std::endl;
 
 		Bureaucrat tom("tom", 150);
@@ -59,6 +82,8 @@ int	main( void ) {
 			std::cerr << e.what() << "\n\n";
 		}
 	}
+
+	std::cout << std::endl;
 
 	{
 		std::cout << " **** RobotomyRequestForm PART **** \n\n" << std::endl;
@@ -118,6 +143,8 @@ int	main( void ) {
 		std::cout << "\n" << std::endl;
 	}
 
+	std::cout << std::endl;
+
 	{
 		std::cout << " **** PresidentialPardonForm PART **** \n\n" << std::endl;
 
@@ -175,6 +202,8 @@ int	main( void ) {
 		}
 		std::cout << "\n" << std::endl;
 	}
+
+	std::cout << std::endl;
 
 	return (0);
 }

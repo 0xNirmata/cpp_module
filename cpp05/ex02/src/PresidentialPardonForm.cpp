@@ -15,7 +15,7 @@ PresidentialPardonForm &PresidentialPardonForm::operator=( const PresidentialPar
 
 PresidentialPardonForm::PresidentialPardonForm( const std::string &targ ): AForm("PresidentialPardonForm", 25, 5), _target(targ) { }
 
-void PresidentialPardonForm::execute( const Bureaucrat &b ) {
+void PresidentialPardonForm::execute( Bureaucrat const &b ) const {
 	if (b.getGrade() > this->getRequiredGradeExec())
 		throw GradeTooLowException();
 	else if (this->getIsSigned() == false)

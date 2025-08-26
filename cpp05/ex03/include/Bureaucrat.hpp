@@ -26,10 +26,12 @@ class Bureaucrat {
 		Bureaucrat( const std::string &name, const int &grade );
 
 		void signForm( AForm &f );
+		void executeForm( AForm const &f ) const;
 
 		// GETTERS
 		std::string getName( void ) const;
 		int getGrade( void ) const;
+		void setGrade( const int &ngrade );
 
 		// INCREMENTATION FUNCTIONS
 		void incrementGrade( void );
