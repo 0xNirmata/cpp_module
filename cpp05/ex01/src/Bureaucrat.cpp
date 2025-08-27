@@ -67,11 +67,11 @@ void Bureaucrat::decrementGrade( void ) {
 
 /* EXCEPTIONS */
 const char *Bureaucrat::GradeTooLowException::what( void ) const throw() {
-	return ("Grade too low.");
+	return ("Error: Grade too low.");
 }
 
 const char *Bureaucrat::GradeTooHighException::what( void ) const throw() {
-	return ("Grade too high.");
+	return ("Error: Grade too high.");
 }
 
 std::ostream &operator<<( std::ostream &os, const Bureaucrat &b ) {

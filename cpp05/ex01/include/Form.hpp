@@ -26,14 +26,12 @@ class Form {
 		void beSigned( Bureaucrat &b );
 
 		//
-		//* GETTERS / SETTERS
+		//* GETTERS
 		//
 		std::string getName( void ) const;
 		bool getIsSigned( void ) const;
 		int getRequiredGradeSign( void ) const;
 		int getRequiredGradeExec( void ) const;
-
-		void setIsSigned( const bool &b );
 
 		//
 		//* EXCEPTIONS

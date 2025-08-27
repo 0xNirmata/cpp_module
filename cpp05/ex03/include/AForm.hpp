@@ -34,7 +34,7 @@ class AForm {
 		int getRequiredGradeSign( void ) const;
 		int getRequiredGradeExec( void ) const;
 
-		void setIsSigned( const bool &b );
+		void setIsSigned( bool sign );
 
 		//
 		//* EXCEPTIONS
