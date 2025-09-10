@@ -75,7 +75,7 @@ bool valid( const std::string &str ) {
 	if (isPseudoL(str))
 		return (true);
 
-	for (int i = 0; i < str.length(); i++) {
+	for (size_t i = 0; i < str.length(); i++) {
 		if (!isdigit(str[i]) && str[i] != '.' & str[i] != 'f' && str[i] != '-' && str[i] != '+')
 			return (false);
 		if (str[i] == 'f')
@@ -97,12 +97,32 @@ void toChar( const std::string &str ) {
 	printDouble(static_cast<double>(str[0]));
 }
 
-void toFloat( std::string &str ) {
+void toFloat(const std::string &str ) {
+	std::string tmp = str;
 	std::stringstream s1;
 	std::stringstream s2;
 	int i, f;
 
-	str.pop_back();
+	tmp.erase(tmp.length() - 1);
+
+	s1 << tmp;
+	s2 << tmp;
+
+	s1 >> i;
+	s2 >> f;
+
+	if (s1.fail())
+		printInt(0, false);
+	else
+		printInt(i);
+	if (s2.fail()) {
+		printFloat(0, false);
+		printDouble(0, false);
+	}
+	else {
+		printFloat(f);
+		printDouble(f);
+	}
 }
 
 void toInt( const std::string &str ) {
@@ -149,10 +169,11 @@ void ScalarConverter::convert( const std::string &str ) {
 
 	if (str.length() == 1 && !isdigit(str[0]))
 		toChar(str);
-	else if (str.back() == 'f')
+	else if (str[str.length() - 1] == 'f')
 		toFloat(str);
 	else if (str.find('.') == std::string::npos)
-		toDouble(str);
+		//toDouble(str);
+		std::cout << "test" << std::endl;
 	else
 		toInt(str);
 }
