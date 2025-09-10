@@ -76,7 +76,7 @@ bool valid( const std::string &str ) {
 		return (true);
 
 	for (size_t i = 0; i < str.length(); i++) {
-		if (!isdigit(str[i]) && str[i] != '.' & str[i] != 'f' && str[i] != '-' && str[i] != '+')
+		if (!isdigit(str[i]) && str[i] != '.' && str[i] != 'f' && str[i] != '-' && str[i] != '+')
 			return (false);
 		if (str[i] == 'f')
 			nbF++;
@@ -115,15 +115,14 @@ void toFloat(const std::string &str ) {
 	if (s1.fail())
 		printInt(0, false);
 	else
-		printInt(i);
-	if (s2.fail()) {
+		printInt(static_cast<int>(i));
+	if (s2.fail())
 		printFloat(0, false);
-		printDouble(0, false);
-	}
-	else {
+	else
 		printFloat(f);
-		printDouble(f);
-	}
+	printDouble(static_cast<double>(f));
+	s1.clear();
+	s2.clear();
 }
 
 void toDouble(const std::string &str ) {
@@ -142,15 +141,14 @@ void toDouble(const std::string &str ) {
 	if (s1.fail())
 		printInt(0, false);
 	else
-		printInt(i);
-	if (s2.fail()) {
-		printFloat(0, false);
+		printInt(static_cast<int>(i));
+	printFloat(static_cast<float>(d));
+	if (s2.fail())
 		printDouble(0, false);
-	}
-	else {
-		printFloat(d);
+	else
 		printDouble(d);
-	}
+	s1.clear();
+	s2.clear();
 }
 
 void toInt( const std::string &str ) {
