@@ -111,6 +111,7 @@ void toFloat(const std::string &str ) {
 	s1 >> i;
 	s2 >> f;
 
+	printChar(static_cast<char>(i));
 	if (s1.fail())
 		printInt(0, false);
 	else
@@ -122,6 +123,33 @@ void toFloat(const std::string &str ) {
 	else {
 		printFloat(f);
 		printDouble(f);
+	}
+}
+
+void toDouble(const std::string &str ) {
+	std::string tmp = str;
+	std::stringstream s1;
+	std::stringstream s2;
+	int i, d;
+
+	s1 << tmp;
+	s2 << tmp;
+
+	s1 >> i;
+	s2 >> d;
+
+	printChar(static_cast<char>(i));
+	if (s1.fail())
+		printInt(0, false);
+	else
+		printInt(i);
+	if (s2.fail()) {
+		printFloat(0, false);
+		printDouble(0, false);
+	}
+	else {
+		printFloat(d);
+		printDouble(d);
 	}
 }
 
@@ -171,9 +199,8 @@ void ScalarConverter::convert( const std::string &str ) {
 		toChar(str);
 	else if (str[str.length() - 1] == 'f')
 		toFloat(str);
-	else if (str.find('.') == std::string::npos)
-		//toDouble(str);
-		std::cout << "test" << std::endl;
+	else if (!(str.find('.') == std::string::npos))
+		toDouble(str);
 	else
 		toInt(str);
 }
