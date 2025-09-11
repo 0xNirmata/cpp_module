@@ -101,7 +101,8 @@ void toFloat(const std::string &str ) {
 	std::string tmp = str;
 	std::stringstream s1;
 	std::stringstream s2;
-	int i, f;
+	int i;
+	float f;
 
 	tmp.erase(tmp.length() - 1);
 
@@ -129,7 +130,8 @@ void toDouble(const std::string &str ) {
 	std::string tmp = str;
 	std::stringstream s1;
 	std::stringstream s2;
-	int i, d;
+	int i;
+	double d;
 
 	s1 << tmp;
 	s2 << tmp;
