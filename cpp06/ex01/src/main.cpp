@@ -15,12 +15,14 @@ int main() {
 	data.s1 = "Hello";
 	data.n = 42;
 	data.s2 = "World";
+	std::cout << "Before serialization" << std::endl;
 	print_data_structure(&data);
 
 	// Serialize data structure
 	uintptr_t raw = Serializer::serialize(&data);
 
 	// Deserialize data structure
+	std::cout << "After deserialization" << std::endl;
 	Data *data2 = Serializer::deserialize(raw);
 	print_data_structure(data2);
 
