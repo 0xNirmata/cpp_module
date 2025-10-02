@@ -1,31 +1,63 @@
+
 #include <iostream>
 #include <vector>
-#include <algorithm>
-#include <string>
-
+#include <list>
+#include <deque>
 #include "easyfind.hpp"
 
-int main( void ) {
-	std::vector<int> v(5);
+void	test_vector() {
+	std::cout << "--- Testing vector ---" << std::endl;
+	std::vector<int> v;
 	v.push_back(1);
-	v.push_back(3);
-	v.push_back(4);
-	v.push_back(6);
-	v.push_back(9);
+	v.push_back(2);
 
-	std::cout << "Part 1: searching 2 ( expected outcome: Exception thrown )" << std::endl;
 	try {
+		easyfind(v, 1);
 		easyfind(v, 2);
-	} catch ( const NotFoundValueException &e ) {
-		std::cerr << e.what() << std::endl;
+		easyfind(v, 3);
+	} catch (std::exception &e) {
+		std::cout << e.what() << std::endl;
 	}
+	std::cout << std::endl;
+}
 
-	std::cout << "Part 1: searching 6 ( expected outcome: printed value )" << std::endl;
+void	test_list() {
+	std::cout << "--- Testing list ---" << std::endl;
+	std::list<int> l;
+	l.push_back(1);
+	l.push_back(2);
+
 	try {
-		easyfind(v, 6);
-	} catch ( const NotFoundValueException &e ) {
-		std::cerr << e.what() << std::endl;
+		easyfind(l, 1);
+		easyfind(l, 2);
+		easyfind(l, 3);
+	} catch (std::exception &e) {
+		std::cout << e.what() << std::endl;
 	}
+	std::cout << std::endl;
+}
 
-	return (0);
+void	test_deque() {
+	std::cout << "--- Testing deque ---" << std::endl;
+	std::deque<int> d;
+	d.push_back(1);
+	d.push_back(2);
+
+	try {
+		easyfind(d, 1);
+		easyfind(d, 2);
+		easyfind(d, 3);
+	} catch (std::exception &e) {
+		std::cout << e.what() << std::endl;
+	}
+	std::cout << std::endl;
+}
+
+
+int main() {
+	test_vector();
+	test_list();
+	test_deque();
+
+	return 0;
 }
