@@ -19,12 +19,17 @@ class Span {
 
 		// others
 		void addNumber( const int n );
-		void printNumbers( void );
+		void printSize( void );
 		int shortestSpan( void );
 		int longestSpan( void );
 
 		// ANCHOR Exceptions
 		class NoMoreSpaceAvailableException : public std::exception {
+			public:
+				const char *what( void ) const throw();
+		};
+
+		class ToFewNumberToFindSpanException : public std::exception {
 			public:
 				const char *what( void ) const throw();
 		};

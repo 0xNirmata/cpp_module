@@ -7,8 +7,8 @@ void add_one( T &n ) {
 	n++;
 }
 
-template <typename T>
-void iter( T *adr, size_t lenght, void (*f)(T &)) {
+template <typename T, typename Func>
+void iter( T *adr, size_t lenght, Func f ) {
 	for (size_t i = 0; i < lenght; i++)
 		f(adr[i]);
 }

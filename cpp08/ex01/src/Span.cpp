@@ -1,46 +1,48 @@
 #include "Span.hpp"
 
-Span::Span(const unsigned int n) : _numberOfInt(n)
-{
-	this->_ptr.resize(n);
-}
+Span::Span( const unsigned int n ) : _numberOfInt(n) { }
 
-Span::Span(const Span &s)
-{
-	*this = s;
-}
+Span::Span( const Span &s ) { *this = s; }
 
-Span::~Span(void)
-{
-}
+Span::~Span( void ) { }
 
-Span &Span::operator=(const Span &s)
+Span &Span::operator=( const Span &s )
 {
-	if (this != &s)
-		*this = s;
+	if (this != &s) {
+		this->_numberOfInt = s._numberOfInt;
+		this->_ptr = s._ptr;
+	}
 	return (*this);
 }
 
-void Span::addNumber(const int n)
+void Span::addNumber( const int n )
 {
-	this->_ptr.insert(	)
+	if (this->_ptr.size() > this->_numberOfInt)
+		throw NoMoreSpaceAvailableException();
+	this->_ptr.push_back(n);
 }
 
-void Span::printNumbers(void)
-{
-	for ( unsigned int i = 0; i < this->_numberOfInt; i++)
-		std::cout << this->_ptr[i] << std::endl;
+void Span::printSize( void ) {
+	std::cout << this->_ptr.size() << std::endl;
 }
 
 /*int Span::shortestSpan( void ) {
-
-}
-
-int Span::longestSpan( void ) {
-
+	
 }*/
 
-const char *Span::NoMoreSpaceAvailableException::what(void) const throw()
+int Span::longestSpan( void ) {
+	std::vector<int>::iterator min = std::min_element( this->_ptr.begin(), this->_ptr.end() );
+	std::vector<int>::iterator max = std::max_element( this->_ptr.begin(), this->_ptr.end() );
+
+	std::cout << "Min " << *min << " Max " << *max << std::endl;
+	return ( *max - *min );
+}
+
+const char *Span::NoMoreSpaceAvailableException::what( void ) const throw()
 {
 	return ("No more space available in the container");
+}
+
+const char *Span::ToFewNumberToFindSpanException::what( void ) const throw() {
+	return ("To few number to find a span");
 }
