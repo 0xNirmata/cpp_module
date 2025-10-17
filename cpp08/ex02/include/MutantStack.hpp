@@ -12,6 +12,10 @@ class MutantStack : public std::stack <T> {
 
 	public:
 		MutantStack( void );
+		template <typename Pt>
+		struct iterator {
+			
+		};
 
 };
 
