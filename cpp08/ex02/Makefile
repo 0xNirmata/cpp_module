@@ -11,7 +11,7 @@ OBJDIR = obj
 INCDIR = include
 
 # Source Files
-SRC = main.cpp MutantStack.cpp
+SRC = main.cpp
 OBJ = $(SRC:.cpp=.o)
 SRC := $(addprefix $(SRCDIR)/, $(SRC))
 OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))
