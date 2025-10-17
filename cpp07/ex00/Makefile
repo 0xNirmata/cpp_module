@@ -24,7 +24,7 @@ ARFLAGS = rcs
 
 # Compiler and Flags
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -pedantic -I$(INCDIR) -g3
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -I$(INCDIR) -g3
 
 VERBOSE ?= 0
 ifeq ($(VERBOSE),1)
