@@ -15,26 +15,32 @@ Span &Span::operator=( const Span &s )
 	return (*this);
 }
 
-void Span::addNumber( const int n )
-{
+void Span::addNumber( const int n ) {
 	if (this->_ptr.size() > this->_numberOfInt)
 		throw NoMoreSpaceAvailableException();
 	this->_ptr.push_back(n);
 }
 
-void Span::printSize( void ) {
-	std::cout << this->_ptr.size() << std::endl;
+int Span::shortestSpan( void ) {
+	if (this->_numberOfInt <= 1)
+		throw ToFewNumberToFindSpanException();
+
+	std::vector<int> tmp(this->_ptr);
+	std::sort(this->_ptr.begin(), this->_ptr.end());
+	int min = this->_ptr[1] - this->_ptr[0];
+	for (size_t i = 2; i < this->_ptr.size(); i++)
+		if (this->_ptr[i] - this->_ptr[i - 1] < min)
+			min = this->_ptr[i] - this->_ptr[i - 1];
+	return (min);
 }
 
-/*int Span::shortestSpan( void ) {
-	
-}*/
-
 int Span::longestSpan( void ) {
+	if (this->_numberOfInt <= 1)
+		throw ToFewNumberToFindSpanException();
+
 	std::vector<int>::iterator min = std::min_element( this->_ptr.begin(), this->_ptr.end() );
 	std::vector<int>::iterator max = std::max_element( this->_ptr.begin(), this->_ptr.end() );
 
-	std::cout << "Min " << *min << " Max " << *max << std::endl;
 	return ( *max - *min );
 }
 

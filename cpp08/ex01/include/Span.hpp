@@ -19,7 +19,6 @@ class Span {
 
 		// LINK other functions
 		void addNumber( const int n );
-		void printSize( void );
 		int shortestSpan( void );
 		int longestSpan( void );
 

@@ -25,8 +25,8 @@ int main()
 	} catch ( const std::exception &e ) {
 		std::cerr << e.what() << std::endl;
 	}
-	
-	//std::cout << sp.shortestSpan() << std::endl;
+
+	std::cout << sp.shortestSpan() << std::endl;
 	std::cout << sp.longestSpan() << std::endl;
 	return 0;
 }
