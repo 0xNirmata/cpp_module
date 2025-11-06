@@ -1,8 +1,9 @@
 #pragma once
 
-#include <algorithm>
-#include <iostream>
-#include <vector>
+# include <algorithm>
+# include <iostream>
+# include <vector>
+# include <exception>
 
 class Span {
 
@@ -11,26 +12,22 @@ class Span {
 		std::vector<int> _ptr;
 
 	public:
-		// LINK constructors / destructors
-		Span( const unsigned int n );
-		Span( const Span &s );
-		~Span( void );
-		Span &operator=( const Span &s );
+		Span(const unsigned int n);
+		Span(const Span &s);
+		~Span(void);
+		Span &operator=(const Span &s);
 
-		// LINK other functions
-		void addNumber( const int n );
-		int shortestSpan( void );
-		int longestSpan( void );
+		void addNumber(const int n);
+		int shortestSpan(void);
+		int longestSpan(void);
 
-		// LINK Exceptions
 		class NoMoreSpaceAvailableException : public std::exception {
 			public:
-				const char *what( void ) const throw();
+				virtual const char *what(void) const throw();
 		};
 
-		class ToFewNumberToFindSpanException : public std::exception {
+		class TooFewNumberToFindSpanException : public std::exception {
 			public:
-				const char *what( void ) const throw();
+				virtual const char *what(void) const throw();
 		};
-
 };
