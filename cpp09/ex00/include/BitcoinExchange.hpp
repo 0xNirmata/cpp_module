@@ -22,7 +22,20 @@ class Btc {
 
 		class CouldntOpenFileException : public std::exception {
 			const char *what( void ) const throw() {
+			};
 				return ("Couldn't open the file");
 			}
+
+		class InvalidDateFormatException : public std::exception {
+			const char *what( void ) const throw() {
+				return ("Invalid date format");
+			}
 		};
+
+		class InvalidPriceFormatException : public srd::exception {
+			const char *what( void ) const throw() {
+				return ("Invalid price format");
+			}
+		};
+
 };
