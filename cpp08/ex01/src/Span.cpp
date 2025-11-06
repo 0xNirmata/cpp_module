@@ -16,7 +16,7 @@ Span &Span::operator=( const Span &s )
 }
 
 void Span::addNumber( const int n ) {
-	if (this->_ptr.size() > this->_numberOfInt)
+	if (this->_ptr.size() >= this->_numberOfInt)
 		throw NoMoreSpaceAvailableException();
 	this->_ptr.push_back(n);
 }

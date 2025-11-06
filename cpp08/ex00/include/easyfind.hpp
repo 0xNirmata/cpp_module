@@ -3,20 +3,20 @@
 #include <iostream>
 #include <algorithm>
 #include <vector>
-#include <string>
+#include <exception>
 
 class NotFoundValueException : public std::exception {
 	public:
-		const char *what() const throw() {
+		virtual const char *what() const throw() {
 			return ("Value not found");
 		}
 };
 
 // T is supposed to be container of interger and the int is the number searched
 template <typename T>
-void easyfind( T &adr, int occ) {
-	typename T::iterator it = std::find(adr.begin(), adr.end(), occ);
-	if (it == adr.end())
+void easyfind( T &container, int occ) {
+	typename T::iterator it = std::find(container.begin(), container.end(), occ);
+	if (it == container.end())
 		throw NotFoundValueException();
 	std::cout << "Value found: " << occ << std::endl;
 }
