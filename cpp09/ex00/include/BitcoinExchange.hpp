@@ -4,11 +4,11 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <map>
 
 class Btc {
 	private:
-		std::vector<std::string> dates;
-		std::vector<float> value;
+		std::map<std::string, float> _m;
 
 	public:
 		Btc( void );
@@ -22,9 +22,9 @@ class Btc {
 
 		class CouldntOpenFileException : public std::exception {
 			const char *what( void ) const throw() {
-			};
 				return ("Couldn't open the file");
 			}
+		};
 
 		class InvalidDateFormatException : public std::exception {
 			const char *what( void ) const throw() {
@@ -32,7 +32,7 @@ class Btc {
 			}
 		};
 
-		class InvalidPriceFormatException : public srd::exception {
+		class InvalidPriceFormatException : public std::exception {
 			const char *what( void ) const throw() {
 				return ("Invalid price format");
 			}
