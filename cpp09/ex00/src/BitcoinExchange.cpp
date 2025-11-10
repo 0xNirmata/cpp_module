@@ -18,10 +18,27 @@ Btc &Btc::operator=( const Btc &b ) {
 	return (*this);
 }
 
+void Btc::start( const std::string &file ) {
+	std::ifstream sfile( file.c_str(), std::ios::in );
+	std::string key;
+	float value;
+	
+	if ( sfile.is_open() ) {
+		std::cout << "File openned" << std::endl;
+		while ( sfile >> key >> value ) {
+			this->_m[key] = value;
+		}
+	}
+	
+
+	sfile.close();
+}
+
+// ANCHOR to delete 2
 void Btc::printTabs( void ) {
 	std::map<std::string, float>::iterator it = this->_m.begin();
 	for (; it != this->_m.end(); it++)
-		std::cout << it->first << ":" << it->second << std::endl;
+		std::cout << it->first << " <- should be date : should be value -> " << it->second << std::endl;
 }
 
 void Btc::pushDV( void ) {

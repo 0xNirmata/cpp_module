@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <fstream>
 #include <string>
 #include <vector>
 #include <map>
@@ -15,6 +16,9 @@ class Btc {
 		Btc( const Btc &b );
 		~Btc( void );
 		Btc &operator=( const Btc &b );
+
+		void start( const std::string &file );
+		std::ifstream &openFile( const std::string &file );
 
 		// ANCHOR to delete
 		void printTabs( void );
