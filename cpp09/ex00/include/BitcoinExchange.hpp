@@ -12,13 +12,16 @@ class Btc {
 		std::map<std::string, float> _m;
 
 	public:
+		// CANONICAL FORM
 		Btc( void );
 		Btc( const Btc &b );
 		~Btc( void );
 		Btc &operator=( const Btc &b );
 
-		void start( const std::string &file );
-		std::ifstream &openFile( const std::string &file );
+		Btc( const std::string &data );
+
+		void processInputFile( const std::string &file );
+
 
 		// ANCHOR to delete
 		void printTabs( void );

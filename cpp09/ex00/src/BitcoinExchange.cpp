@@ -1,5 +1,6 @@
 #include "BitcoinExchange.hpp"
 
+// CANONICAL FORM
 Btc::Btc( void ) { }
 
 Btc::Btc( const Btc &b ) {
@@ -18,20 +19,12 @@ Btc &Btc::operator=( const Btc &b ) {
 	return (*this);
 }
 
-void Btc::start( const std::string &file ) {
-	std::ifstream sfile( file.c_str(), std::ios::in );
-	std::string key;
-	float value;
-	
-	if ( sfile.is_open() ) {
-		std::cout << "File openned" << std::endl;
-		while ( sfile >> key >> value ) {
-			this->_m[key] = value;
-		}
-	}
-	
+Btc::Btc( const std::string &data ) {
 
-	sfile.close();
+}
+
+void Btc::processInputFile( const std::string &file ) {
+	
 }
 
 // ANCHOR to delete 2
