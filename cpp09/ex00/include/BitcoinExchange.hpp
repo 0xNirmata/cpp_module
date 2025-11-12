@@ -9,7 +9,11 @@
 
 class Btc {
 	private:
-		std::map<std::string, float> _m;
+		std::map<std::string, float> _db;
+
+		// PARSING
+		bool _validDate( const std::string &date ) const;
+		bool _validValue( const std::string &svalue, float &fvalue ) const;
 
 	public:
 		// CANONICAL FORM
@@ -21,7 +25,6 @@ class Btc {
 		Btc( const std::string &data );
 
 		void processInputFile( const std::string &file );
-
 
 		// ANCHOR to delete
 		void printTabs( void );
