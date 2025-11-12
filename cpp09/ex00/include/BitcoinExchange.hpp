@@ -14,6 +14,7 @@ class Btc {
 		// PARSING
 		bool _validDate( const std::string &date ) const;
 		bool _validValue( const std::string &svalue, float &fvalue ) const;
+		// Ill maybe need a function to cut the lines etc
 
 	public:
 		// CANONICAL FORM
