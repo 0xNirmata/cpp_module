@@ -21,7 +21,7 @@
 class Phonebook
 {
   private:
-	int const _maxContact;
+	int const _dbaxContact;
 	int _nb_contact;
 	Contact tab[8];
 	void	displayHeader( void ) const;

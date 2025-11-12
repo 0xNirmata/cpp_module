@@ -1,12 +1,12 @@
 #include "Phonebook.hpp"
 
-Phonebook::Phonebook(void) : _maxContact(8), _nb_contact(0)
+Phonebook::Phonebook(void) : _dbaxContact(8), _nb_contact(0)
 {
 	std::cout << "Phonebook" << GREEN << " created" << RESET << std::endl;
 	return ;
 }
 
-Phonebook::Phonebook(const Phonebook &p) : _maxContact(8), _nb_contact(0)
+Phonebook::Phonebook(const Phonebook &p) : _dbaxContact(8), _nb_contact(0)
 {
 	if (this != &p)
 		for (int i = 0; i < 8; i++)
@@ -53,7 +53,7 @@ void Phonebook::displayHeader(void) const
 void Phonebook::displayContact(int index) const
 
 {
-	if (index < 1 || index > this->_nb_contact || index > this->_maxContact)
+	if (index < 1 || index > this->_nb_contact || index > this->_dbaxContact)
 	{
 		std::cout << "Error: index out of range" << std::endl;
 		return ;
@@ -72,7 +72,7 @@ int Phonebook::getContactInformation(void) const
 
 	std::cout << "\n" << std::endl;
     displayHeader();
-    for (int i = 0; i < this->_maxContact; i++)
+    for (int i = 0; i < this->_dbaxContact; i++)
     {
         if (!tab[i].isEmpty())
         {
