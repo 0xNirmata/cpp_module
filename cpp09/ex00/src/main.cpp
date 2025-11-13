@@ -10,6 +10,7 @@ int main(int ac, char **av) {
 
     try {
         Btc btc("data.csv");
+		// btc.printTabs();
         btc.processInputFile(av[1]);
     }
     catch (const std::exception& e) {

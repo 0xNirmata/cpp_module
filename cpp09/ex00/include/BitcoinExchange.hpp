@@ -2,9 +2,9 @@
 
 #include <algorithm>
 #include <iostream>
+#include <cstdlib>
 #include <fstream>
 #include <string>
-#include <vector>
 #include <map>
 
 class Btc {
@@ -34,6 +34,12 @@ class Btc {
 		class CouldntOpenFileException : public std::exception {
 			const char *what( void ) const throw() {
 				return ("Couldn't open the file");
+			}
+		};
+
+		class InvalidDatabaseFileException : public std::exception {
+			const char *what( void ) const throw() {
+				return ("Database file is not conform");
 			}
 		};
 

@@ -2,11 +2,28 @@
 
 // PRIVATE
 bool Btc::_validDate( const std::string &date ) const {
-	// check if date is valid and return true/false
+
+	if ( date.length() != 10 )
+		throw InvalidDateFormatException();
+	
+	size_t pos = -1;
+	size_t nbMinus = 0;
+	while ( ( pos = date.find("-", pos + 1) ) != std::string::npos ) {
+		if ( (pos != 4 && pos != 7) )
+			throw InvalidDateFormatException();
+		nbMinus++;
+	}
+	if (nbMinus != 2)
+		throw InvalidDateFormatException();
+
+	return ( true );
 }
 
 bool Btc::_validValue( const std::string &svalue, float &fvalue ) const {
 	// convert the value into float and check if its a valid float ( between 0 and 1000 )
+	(void)svalue;
+	(void)fvalue;
+	return ( true );
 }
 
 // PUBLIC
@@ -30,14 +47,39 @@ Btc &Btc::operator=( const Btc &b ) {
 }
 
 Btc::Btc( const std::string &data ) {
-	// Go through all line and separate date ',' value and put all that in the _db map
-	// Reading line by line separating date / value, doing checks on the date and value
-	// check the first line if its not ' date,exchange_rate -> throw error
-	// date -> format: YYYY-MM-DD ( 10 characters max ), '-' pos 4 and 7 else should be numbers
-	// and check if 1 < month < 12 and 1 < day < 31 ( and check if the number of day is good with the month )
-	// value -> should be a float ( with a dot in the middle ) or int, 0 < number < 1000, shouldnt contain letters or nothing
-	// check for dup if dup -> throw error
-	// in both case throw an error if not good
+
+	std::ifstream dbFile( data.c_str() );
+	std::string line;
+	
+	if ( dbFile.is_open() ) {
+
+		getline(dbFile, line);
+
+		if (line != "date,exchange_rate")
+			throw InvalidDatabaseFileException();
+
+		while ( getline(dbFile, line) ) {
+
+			size_t com = line.find(",");
+			if ( com == std::string::npos )
+				continue;
+
+			std::string date = line.substr( 0, com );
+			float value = std::atof( line.substr(com + 1).c_str() );
+
+			if ( !_validDate( date ) )
+				throw InvalidDateFormatException();
+			if ( !_validValue( line.substr(com + 1), value ) )
+				throw InvalidPriceFormatException();
+
+			this->_db[date] = value;
+		}
+		// Check for dup here
+	}
+	else
+		throw CouldntOpenFileException();
+
+	dbFile.close();
 }
 
 void Btc::processInputFile( const std::string &file ) {
@@ -50,6 +92,7 @@ void Btc::processInputFile( const std::string &file ) {
 	 * 
 	 * for each line
 	 */
+	(void)file;
 }
 
 // ANCHOR to delete 2
