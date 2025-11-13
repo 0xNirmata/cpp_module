@@ -42,6 +42,8 @@ Btc::Btc( const std::string &data ) {
 
 void Btc::processInputFile( const std::string &file ) {
 	// process the input file and print needed informations
+	// will have to do the same check on the date and value, and then find the date in my database
+	// once done i do the calculation and print a result on terminal
 }
 
 // ANCHOR to delete 2
