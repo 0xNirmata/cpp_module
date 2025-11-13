@@ -16,6 +16,13 @@ bool Btc::_validDate( const std::string &date ) const {
 	if (nbMinus != 2)
 		throw InvalidDateFormatException();
 
+	/** TODO
+	 * check that dates only contain number
+	 * check that years are valid
+	 * check that monthes are valid
+	 * check that days are valid
+	 */
+
 	return ( true );
 }
 
@@ -51,33 +58,31 @@ Btc::Btc( const std::string &data ) {
 	std::ifstream dbFile( data.c_str() );
 	std::string line;
 	
-	if ( dbFile.is_open() ) {
+	if ( !dbFile.is_open() )
+		throw InvalidDatabaseFileException();
 
-		getline(dbFile, line);
+	getline(dbFile, line);
 
-		if (line != "date,exchange_rate")
-			throw InvalidDatabaseFileException();
+	if (line != "date,exchange_rate")
+		throw InvalidDatabaseFileException();
 
-		while ( getline(dbFile, line) ) {
+	while ( getline(dbFile, line) ) {
 
-			size_t com = line.find(",");
-			if ( com == std::string::npos )
-				continue;
+		size_t com = line.find(",");
+		if ( com == std::string::npos )
+			continue;
 
-			std::string date = line.substr( 0, com );
-			float value = std::atof( line.substr(com + 1).c_str() );
+		std::string date = line.substr( 0, com );
+		float value = std::atof( line.substr(com + 1).c_str() );
 
-			if ( !_validDate( date ) )
-				throw InvalidDateFormatException();
-			if ( !_validValue( line.substr(com + 1), value ) )
-				throw InvalidPriceFormatException();
+		if ( !_validDate( date ) )
+			throw InvalidDateFormatException();
+		if ( !_validValue( line.substr(com + 1), value ) )
+			throw InvalidPriceFormatException();
 
-			this->_db[date] = value;
-		}
-		// Check for dup here
+		this->_db[date] = value;
 	}
-	else
-		throw CouldntOpenFileException();
+	// Check for dup here
 
 	dbFile.close();
 }
