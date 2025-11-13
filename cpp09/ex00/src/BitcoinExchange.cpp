@@ -62,7 +62,6 @@ Btc::Btc( const std::string &data ) {
 		throw InvalidDatabaseFileException();
 
 	getline(dbFile, line);
-
 	if (line != "date,exchange_rate")
 		throw InvalidDatabaseFileException();
 
