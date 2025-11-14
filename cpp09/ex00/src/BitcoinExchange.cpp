@@ -22,6 +22,7 @@ bool Btc::_validDate( const std::string &date ) const {
 	 * check that monthes are valid
 	 * check that days are valid
 	 */
+	
 
 	return ( true );
 }
@@ -72,14 +73,16 @@ Btc::Btc( const std::string &data ) {
 			continue;
 
 		std::string date = line.substr( 0, com );
-		float value = std::atof( line.substr(com + 1).c_str() );
-
 		if ( !_validDate( date ) )
 			throw InvalidDateFormatException();
+
+		float value = std::atof( line.substr(com + 1).c_str() );
 		if ( !_validValue( line.substr(com + 1), value ) )
 			throw InvalidPriceFormatException();
 
 		this->_db[date] = value;
+		if ( this->_db.find(date) == this->_db.end() )
+			throw InvalidDateFormatException();
 	}
 	// Check for dup here
 
