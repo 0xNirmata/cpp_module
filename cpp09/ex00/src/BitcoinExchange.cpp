@@ -9,20 +9,26 @@ bool Btc::_validDate( const std::string &date ) const {
 	size_t pos = -1;
 	size_t nbMinus = 0;
 	while ( ( pos = date.find("-", pos + 1) ) != std::string::npos ) {
-		if ( (pos != 4 && pos != 7) )
+		if ( (pos != 4 && pos != 7) ) {
 			throw InvalidDateFormatException();
+		}
 		nbMinus++;
 	}
 	if (nbMinus != 2)
 		throw InvalidDateFormatException();
 
 	/** TODO
-	 * check that dates only contain number
 	 * check that years are valid
 	 * check that monthes are valid
 	 * check that days are valid
 	 */
+	std::cout << "Just before the for loop" << std::endl;
+	for ( size_t i = 0; i < date.size(); i++ ) {
+		if ( !isdigit(date[i]) && date[i] != '-' )
+			throw InvalidDateFormatException();
+	}
 	
+	std::cout << "2025" < "2002" << std::endl;
 
 	return ( true );
 }
