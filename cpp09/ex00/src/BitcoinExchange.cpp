@@ -1,5 +1,7 @@
 #include "BitcoinExchange.hpp"
 
+#include <typeinfo>
+
 // PRIVATE
 bool Btc::_validDate( const std::string &date ) const {
 
@@ -17,16 +19,19 @@ bool Btc::_validDate( const std::string &date ) const {
 	if (nbMinus != 2)
 		throw InvalidDateFormatException();
 
-	/** TODO
-	 * check that years are valid
-	 * check that monthes are valid
-	 * check that days are valid
-	 */
-	std::cout << "Just before the for loop" << std::endl;
 	for ( size_t i = 0; i < date.size(); i++ ) {
 		if ( !isdigit(date[i]) && date[i] != '-' )
 			throw InvalidDateFormatException();
 	}
+
+	if ( atoi(date.c_str()) < YBTC )
+		throw InvalidDateFormatException();
+
+	if ( atoi(date.substr(5, 2).c_str()) <= 0 || atoi(date.substr(5, 2).c_str()) > 12 )
+		throw InvalidDateFormatException();
+
+	if ( atoi(date.substr(8, 2).c_str()) <= 0 || atoi(date.substr(8, 2).c_str()) > 31)
+		throw InvalidDateFormatException();
 
 	return ( true );
 }

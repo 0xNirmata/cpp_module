@@ -7,9 +7,7 @@
 #include <string>
 #include <map>
 
-#define ABTC 2009
-#define MBTC 1
-#define JBTC 3
+#define YBTC 2009
 
 class Btc {
 	private:
