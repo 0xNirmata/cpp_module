@@ -7,6 +7,10 @@
 #include <string>
 #include <map>
 
+#define ABTC 2009
+#define MBTC 1
+#define JBTC 3
+
 class Btc {
 	private:
 		std::map<std::string, float> _db;

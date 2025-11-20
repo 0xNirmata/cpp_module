@@ -27,8 +27,6 @@ bool Btc::_validDate( const std::string &date ) const {
 		if ( !isdigit(date[i]) && date[i] != '-' )
 			throw InvalidDateFormatException();
 	}
-	
-	std::cout << "2025" < "2002" << std::endl;
 
 	return ( true );
 }
