@@ -37,9 +37,11 @@ bool Btc::_validDate( const std::string &date ) const {
 }
 
 bool Btc::_validValue( const std::string &svalue, float &fvalue ) const {
-	// convert the value into float and check if its a valid float ( between 0 and 1000 )
-	(void)svalue;
-	(void)fvalue;
+	/**
+	 * To test if its a valid value i need many things: 
+	 * 		- Check is its a correct number ( no alphadigit etc only number + 1 dot )
+	 * 		- 
+	 */
 	return ( true );
 }
 
