@@ -1,94 +1,101 @@
-Projet CPP00 - École 42
-Introduction
+# Projet CPP00 - École 42
 
-Le module CPP00 est conçu pour introduire les étudiants aux bases de la programmation en C++, avec un accent particulier sur la programmation orientée objet (POO) selon le standard C++98.
+### Introduction
+
+Le module **CPP00** est conçu pour introduire les étudiants aux bases de la programmation en **C++**, avec un accent sur la **programmation orientée objet (POO)** selon le standard **C++98**.
 Ce projet constitue le fondement des modules plus avancés et permet de se familiariser avec :
 
-La syntaxe de base du C++
+* La syntaxe de base du C++
+* La compilation avec `g++` et `Makefile`
+* La manipulation de classes et d’objets
+* L’entrée/sortie standard
 
-La compilation avec g++ et Makefile
+---
 
-La manipulation de classes et d’objets
+### Structure du projet
 
-L’entrée/sortie standard
+Chaque exercice est contenu dans son propre dossier avec les fichiers nécessaires pour le réaliser.
 
-Structure du projet
+---
 
-Chaque exercice est contenu dans son propre dossier et comprend des fichiers spécifiques essentiels à sa réalisation.
+### Exercice 00 : Mégaphone
 
-Exercice 00 : Mégaphone
+**Dossier** : `ex00/`
+**Fichiers** :
 
-Dossier : ex00/
-Fichiers :
+* `Makefile` : Script de compilation
+* `megaphone.cpp` : Code source
 
-Makefile : Script de compilation
+**Fonctionnalité** :
 
-megaphone.cpp : Code source
+* Convertit le texte passé en arguments en **majuscules** pour simuler un mégaphone.
+* Si aucun argument n’est fourni, produit un son de feedback fort et insupportable.
 
-Fonctionnalité :
+**Compilation et exécution** :
 
-Convertit le texte passé en arguments en majuscules, simulant un mégaphone.
-
-Si aucun argument n’est fourni, produit un son de feedback fort et insupportable.
-
-Compilation et exécution :
-
+```bash
 cd ex00
 make
 ./megaphone "Votre message"
+```
 
-Exercice 01 : My Awesome PhoneBook
+---
 
-Dossier : ex01/
-Fichiers :
+### Exercice 01 : My Awesome PhoneBook
 
-Makefile : Script de compilation
+**Dossier** : `ex01/`
+**Fichiers** :
 
-PhoneBook.cpp : Implémentation de la classe PhoneBook
+* `Makefile` : Script de compilation
+* `PhoneBook.cpp` : Implémentation de la classe `PhoneBook`
+* `Contact.cpp` : Implémentation de la classe Contact
+* `main.cpp` : Point d’entrée du programme
 
-Contact.cpp : Implémentation de la classe Contact
+**Fonctionnalité** :
 
-main.cpp : Point d’entrée du programme
+* Simule un **répertoire téléphonique** des années 80.
+* Permet de **stocker, ajouter et rechercher** des contacts.
 
-Fonctionnalité :
+**Compilation et exécution** :
 
-Simule un répertoire téléphonique des années 80.
-
-Permet de stocker, ajouter et rechercher des contacts.
-
-Compilation et exécution :
-
+```bash
 cd ex01
 make
 ./phonebook
+```
 
-Exercice 02 : L’emploi de vos rêves
+---
 
-Dossier : ex02/
-Fichiers :
+### Exercice 02 : L’emploi de vos rêves
 
-Makefile : Script de compilation
+**Dossier** : `ex02/`
+**Fichiers** :
 
-Account.cpp : Implémentation de la classe Account
+* `Makefile` : Script de compilation
+* `Account.cpp` : Implémentation de la classe Account
+* `Account.hpp` : Définition de la classe Account
+* `tests.cpp` : Fichier de tests pour vérifier le fonctionnement de Account
 
-Account.hpp : Définition de la classe Account
+**Fonctionnalité** :
 
-tests.cpp : Fichier de tests pour vérifier le fonctionnement de Account
+* Simule un **système bancaire**.
+* Toutes les interactions sont **tracées et vérifiées** via le fichier de tests.
 
-Fonctionnalité :
+**Compilation et exécution** :
 
-Simule un système bancaire.
-
-Toutes les interactions sont tracées et vérifiées via le fichier de tests.
-
-Compilation et exécution :
-
+```bash
 cd ex02
 make
 ./Account
+```
 
-Ressources Utilisées
+---
 
-Apprenez à programmer en C++ sur OpenClassrooms
+### Ressources Utilisées
 
-Programmez en orienté objet avec C++ sur OpenClassrooms
+* [Apprenez à programmer en C++ sur OpenClassrooms](https://openclassrooms.com/)
+* [Programmez en orienté objet avec C++ sur OpenClassrooms](https://openclassrooms.com/)
+
+---
+
+
