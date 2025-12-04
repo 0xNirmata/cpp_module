@@ -42,6 +42,23 @@ bool Btc::_validValue( const std::string &svalue, float &fvalue ) const {
 	 * 		- Check is its a correct number ( no alphadigit etc only number + 1 dot )
 	 * 		- 
 	 */
+	std::cout << "Entered _validValue()" << std::endl;
+	(void)fvalue;
+	if ( svalue.empty() )
+		throw InvalidPriceFormatException();
+
+	for ( size_t i = 0; i < svalue.size(); i++)
+		if ( !isdigit( svalue[i] ) )
+			throw InvalidPriceFormatException();
+
+	double tmp = atof( svalue.c_str() );
+	std::cout << tmp << std::endl;
+	if ( tmp < 0 || tmp > 1000 )
+		throw InvalidPriceFormatException();
+	/* if ( 1 ) // If there is a minus we throw exception the price and the amount cant be negatif
+		throw InvalidPriceFormatException();
+	if ( 1 ) // The number should be with or without a dot ( and should be convertible in double )
+		throw InvalidPriceFormatException(); */
 	return ( true );
 }
 
