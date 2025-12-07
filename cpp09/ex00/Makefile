@@ -1,35 +1,22 @@
-#-------------------------------#
-#                               #
-#             BTC               #
-#                               #
-#-------------------------------#
-
 NAME = btc
 
 SRCDIR = src
 OBJDIR = obj
-INCDIR = include
+INCDIR = includes
 
 # Source Files
-SRC	=	main.cpp BitcoinExchange.cpp
+SRC_MAIN = main.cpp BitcoinExchange.cpp utils.cpp
 
+SRC = $(SRC_MAIN)
 OBJ = $(SRC:.cpp=.o)
 SRC := $(addprefix $(SRCDIR)/, $(SRC))
 OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))
 
-# Libraries and Linker Flags
-LDFLAGS =
-LIBS =
-
-# Archiver
-AR = ar
-ARFLAGS = rcs
-
 # Compiler and Flags
-CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -I$(INCDIR) -g3
+CC = c++
+CFLAGS = -Wall -Wextra -Werror -g3 -std=c++98 -I$(INCDIR)
 
-# Compilation mode (silent by default, set VERBOSE=1 to show commands)
+# Compilation mode
 VERBOSE ?= 0
 ifeq ($(VERBOSE),1)
   V :=
@@ -38,14 +25,9 @@ else
 endif
 
 # Colors
-RED     := \033[1;31m
-GREEN   := \033[1;32m
-RESET   := \033[0m
-
-# Progress Bar Settings
-TOTAL_FILES := $(words $(SRC))
-BAR_WIDTH := 20
-COUNTER := 0
+RED     := "\033[1;31m"
+GREEN   := "\033[1;32m"
+RESET   := "\033[0m"
 
 # Default Rule
 all: $(OBJDIR) $(NAME)
@@ -57,41 +39,26 @@ $(OBJDIR):
 # Dependency Files
 DEP = $(OBJ:.o=.d)
 
-# Progress Bar Function
-define progress_bar
-	$(eval COUNTER := $(shell expr $(COUNTER) + 1))
-	$(eval PROGRESS := $(shell expr $(COUNTER) '*' $(BAR_WIDTH) / $(TOTAL_FILES)))
-	$(eval FILLED := $(shell printf "%*s" $(PROGRESS) | tr ' ' '='))
-	$(eval EMPTY := $(shell printf "%*s" $(shell expr $(BAR_WIDTH) - $(PROGRESS)) | tr ' ' '-'))
-	$(V)printf "\r$(GREEN)[%s%s] %d/%d$(RESET)" "$$(echo $(FILLED))" "$$(echo $(EMPTY))" $(COUNTER) $(TOTAL_FILES)
-endef
-
 $(OBJDIR)/%.o: $(SRCDIR)/%.cpp | $(OBJDIR)
-	@mkdir -p $(dir $@)
-	$(V)$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
-	$(call progress_bar)
+	$(V)$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 -include $(DEP)
 
 # Linking Rule
 $(NAME): $(OBJ)
-	$(V)printf "\n"
-	$(V)$(CXX) $(CXXFLAGS) $(LDFLAGS) $(OBJ) $(LIBS) -o $(NAME)
-	$(V)printf "$(GREEN)[%s] Executable created ✅$(RESET)\n" "$(NAME)"
+	$(V)$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+	$(V)echo $(GREEN)"[$(NAME)] Executable created ✅"$(RESET)
 
 # Clean Rules
 clean:
-	$(V)printf "$(RED)[%s] Cleaning objects$(RESET)\n" "$(NAME)"
+	$(V)echo $(RED)'[$(NAME)] Cleaning objects'$(RESET)
 	$(V)rm -rf $(OBJDIR)
 
 fclean: clean
-	$(V)printf "$(RED)[%s] Cleaning all files$(RESET)\n" "$(NAME)"
+	$(V)echo $(RED)'[$(NAME)] Cleaning all files'$(RESET)
 	$(V)rm -f $(NAME)
 
 re: fclean all
 
-regen:
-	makemyfile
-
-.PHONY: all clean fclean re bonus regen
+.PHONY: all clean fclean re
 .DEFAULT_GOAL := all
