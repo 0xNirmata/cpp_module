@@ -36,3 +36,4 @@ BitcoinExchange &BitcoinExchange::operator=( const BitcoinExchange &b ) {
 	}
 	return (*this);
 }
+// test
