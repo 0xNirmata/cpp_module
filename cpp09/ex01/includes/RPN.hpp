@@ -1,20 +1,20 @@
 #pragma once
-#include <iostream>
-#include <string>
-#include <stack>
 #include <cstdlib>
+#include <iostream>
 #include <sstream>
+#include <stack>
+#include <string>
 
-class RPN
-{
+class RPN {
 	private:
 		std::stack<int> _stack;
+
 	public:
 		RPN(std::string input);
 		RPN(void);
 		~RPN();
 		RPN(const RPN &B);
-		RPN &operator=(const RPN &other);		
+		RPN &operator=(const RPN &other);
 
 		/*UTILS*/
 		void check_number(std::string number);
@@ -22,5 +22,5 @@ class RPN
 };
 
 /* COLORS */
-# define RED "\033[0;31m"
-# define RESET "\033[0m"
+#define RED "\033[0;31m"
+#define RESET "\033[0m"
