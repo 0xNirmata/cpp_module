@@ -11,10 +11,13 @@ bool has_char(std::string token) {
 	}
 	return false;
 }
+
 std::vector<int> PmergeMe::split_pairs_vec(void) {
+
 	std::vector<int> smalls;
 	int i = 0;
 	int size = vec.size() / 2;
+
 	while (size > 0) {
 		if (vec.at(i) > vec.at(i + 1)) {
 			smalls.push_back(vec.at(i + 1));
@@ -26,13 +29,16 @@ std::vector<int> PmergeMe::split_pairs_vec(void) {
 		i++;
 		size--;
 	}
+
 	return (smalls);
 }
 
 std::deque<int> PmergeMe::split_pairs_deq(void) {
+
 	std::deque<int> smalls;
 	int i = 0;
 	int size = deq.size() / 2;
+
 	while (size > 0) {
 		if (deq.at(i) > deq.at(i + 1)) {
 			smalls.push_back(deq.at(i + 1));
@@ -44,11 +50,13 @@ std::deque<int> PmergeMe::split_pairs_deq(void) {
 		i++;
 		size--;
 	}
+
 	return (smalls);
 }
 
 /* SORT vector*/
 void sort_smalls(std::vector<int> &smalls) {
+
 	std::vector<int> tmp;
 	std::vector<int>::iterator it;
 
@@ -57,10 +65,12 @@ void sort_smalls(std::vector<int> &smalls) {
 		tmp.insert(it, smalls.front());
 		smalls.erase(smalls.begin());
 	}
+
 	smalls.swap(tmp);
 }
 
 void insert_bigs(std::vector<int> &smalls, std::vector<int> &bigs) {
+
 	std::vector<int>::iterator it;
 
 	while (bigs.size() != 0) {
@@ -68,11 +78,13 @@ void insert_bigs(std::vector<int> &smalls, std::vector<int> &bigs) {
 		smalls.insert(it, bigs.front());
 		bigs.erase(bigs.begin());
 	}
+
 	bigs.swap(smalls);
 }
 
 /* SORT DEQUE */
 void sort_smalls(std::deque<int> &smalls) {
+
 	std::deque<int> tmp;
 	std::deque<int>::iterator it;
 
@@ -81,10 +93,12 @@ void sort_smalls(std::deque<int> &smalls) {
 		tmp.insert(it, smalls.front());
 		smalls.pop_front();
 	}
+
 	smalls.swap(tmp);
 }
 
 void insert_bigs(std::deque<int> &smalls, std::deque<int> &bigs) {
+
 	std::deque<int>::iterator it;
 
 	while (bigs.size() != 0) {
@@ -92,11 +106,14 @@ void insert_bigs(std::deque<int> &smalls, std::deque<int> &bigs) {
 		smalls.insert(it, bigs.front());
 		bigs.pop_front(); // plus opti que erase sur deque askip
 	}
+
 	bigs.swap(smalls);
 }
 
 void PmergeMe::check_input(char **input, int ac) {
+
 	size_t i = 1;
+
 	while (input[i]) {
 		if (has_char(input[i]))
 			throw std::runtime_error(
@@ -116,6 +133,7 @@ void PmergeMe::check_input(char **input, int ac) {
 
 	std::cout << "After: ";
 	i = 0;
+
 	while (i < vec.size()) {
 		if (i == 4) {
 			std::cout << "[...]";
@@ -124,6 +142,7 @@ void PmergeMe::check_input(char **input, int ac) {
 		std::cout << vec.at(i) << " ";
 		i++;
 	}
+
 	std::cout << std::endl;
 
 	std::cout << std::fixed << std::setprecision(3);
@@ -146,6 +165,7 @@ void PmergeMe::check_input(char **input, int ac) {
 }
 
 PmergeMe::PmergeMe(char **av, int ac) {
+
 	size_t i = 1;
 
 	std::cout << "Before: ";
@@ -158,10 +178,12 @@ PmergeMe::PmergeMe(char **av, int ac) {
 		i++;
 	}
 	std::cout << std::endl;
+
 	check_input(av, ac);
 }
 
 PmergeMe::PmergeMe(void) {
+
 	std::cout << "You must enter some maths!" << std::endl;
 }
 
@@ -172,6 +194,7 @@ PmergeMe::~PmergeMe() {
 PmergeMe::PmergeMe(const PmergeMe &B) { *this = B; }
 
 PmergeMe &PmergeMe::operator=(const PmergeMe &other) {
+
 	if (this != &other) {
 		this->vec = other.vec;
 		this->deq = other.deq;
