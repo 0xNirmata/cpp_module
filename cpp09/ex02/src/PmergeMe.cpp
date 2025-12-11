@@ -104,7 +104,7 @@ void insert_bigs(std::deque<int> &smalls, std::deque<int> &bigs) {
 	while (bigs.size() != 0) {
 		it = std::lower_bound(smalls.begin(), smalls.end(), bigs.front());
 		smalls.insert(it, bigs.front());
-		bigs.pop_front(); // plus opti que erase sur deque askip
+		bigs.pop_front();
 	}
 
 	bigs.swap(smalls);
