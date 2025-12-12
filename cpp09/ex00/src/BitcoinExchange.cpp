@@ -19,7 +19,9 @@ BitcoinExchange::BitcoinExchange(std::string fname) {
 }
 
 BitcoinExchange::BitcoinExchange(void) {
+
 	throw std::runtime_error("Error: could not open file.");
+
 }
 
 BitcoinExchange::~BitcoinExchange(void) {
