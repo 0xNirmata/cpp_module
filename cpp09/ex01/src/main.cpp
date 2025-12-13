@@ -1,15 +1,20 @@
-#include "../includes/RPN.hpp"
+#include "RPN.hpp"
+#include <iostream>
 
-int main(int ac, char **av) {
-	if (ac != 2) {
-		std::cout << RED "Usage :  ./RPN \"8 9 * 9 - 9 - 9 - 4 - 1 +\"" << RESET
-					<< std::endl;
-		return (1);
-	} else {
-		try {
-			RPN Test(av[1]);
-		} catch (const std::exception &e) {
-			std::cerr << RED << e.what() << RESET << std::endl;
-		}
-	}
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        std::cerr << "Error" << std::endl;
+        return 1;
+    }
+
+    try {
+        int result = RPN::evaluate(argv[1]);
+        std::cout << result << std::endl;
+    } 
+    catch (...) {
+        std::cerr << "Error" << std::endl;
+        return 1;
+    }
+
+    return 0;
 }

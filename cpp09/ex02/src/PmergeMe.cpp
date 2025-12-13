@@ -1,4 +1,4 @@
-#include "../includes/PmergeMe.hpp"
+#include "PmergeMe.hpp"
 
 bool has_char(std::string token) {
 	size_t i = 0;

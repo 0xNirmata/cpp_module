@@ -1,27 +1,36 @@
+#-------------------------------#
+#                               #
+#             ex01              #
+#                               #
+#-------------------------------#
+
 NAME = RPN
 
 SRCDIR = src
 OBJDIR = obj
-INCDIR = includes
+INCDIR = include
 
 # Source Files
-SRC_MAIN = main.cpp RPN.cpp
-
-SRC = $(SRC_MAIN)
+SRC = main.cpp RPN.cpp
 OBJ = $(SRC:.cpp=.o)
 SRC := $(addprefix $(SRCDIR)/, $(SRC))
 OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))
 
-# Compiler and Flags
-CC = c++
-CFLAGS = -Wall -Wextra -Werror -g3 -std=c++98 -I$(INCDIR)
+LDFLAGS = 
+LIBS = 
 
-# Compilation mode
+AR = ar
+ARFLAGS = rcs
+
+# Compiler and Flags
+CXX = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -I$(INCDIR) -g3 #-pedantic
+
 VERBOSE ?= 0
 ifeq ($(VERBOSE),1)
-  V :=
+	V :=
 else
-  V := @
+	V := @
 endif
 
 # Colors
@@ -29,27 +38,23 @@ RED     := "\033[1;31m"
 GREEN   := "\033[1;32m"
 RESET   := "\033[0m"
 
-# Default Rule
 all: $(OBJDIR) $(NAME)
 
-# Object Directory Rule
 $(OBJDIR):
 	$(V)mkdir -p $(OBJDIR)
 
-# Dependency Files
 DEP = $(OBJ:.o=.d)
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.cpp | $(OBJDIR)
-	$(V)$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+	@mkdir -p $(dir $@)
+	$(V)$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
 -include $(DEP)
 
-# Linking Rule
 $(NAME): $(OBJ)
-	$(V)$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+	$(V)$(CXX) $(CXXFLAGS) $(LDFLAGS) $(OBJ) $(LIBS) -o $(NAME)
 	$(V)echo $(GREEN)"[$(NAME)] Executable created ✅"$(RESET)
 
-# Clean Rules
 clean:
 	$(V)echo $(RED)'[$(NAME)] Cleaning objects'$(RESET)
 	$(V)rm -rf $(OBJDIR)
@@ -60,5 +65,5 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus regen
 .DEFAULT_GOAL := all

@@ -1,79 +1,54 @@
-#include "../includes/RPN.hpp"
+#include "RPN.hpp"
+#include <sstream>
+#include <iostream>
 
-bool has_char(std::string token) {
-	size_t i = 0;
-
-	while (i < token.size()) {
-		if (!std::isdigit(token.at(i)) && token.at(i) != '+' &&
-			token.at(i) != '-' && token.at(i) != '/' && token.at(i) != '*') {
-			return true;
-		}
-		i++;
-	}
-	return false;
+bool RPN::isOperator(char c) {
+    return (c == '+' || c == '-' || c == '*' || c == '/');
 }
 
-RPN::RPN(std::string input) {
-	std::istringstream iss(input);
-	std::string token;
-	while (iss >> token) {
-		if (has_char(token))
-			throw std::runtime_error("Error: Invalid characters.");
-		if (token.size() > 1 && token.at(0) != '-' &&
-			!std::isdigit(token.at(1)))
-			throw std::runtime_error(
-				"Error: You can't push value > 9 or consecutive operators");
-		check_number(token);
-	}
-	if (this->_stack.size() != 1)
-		throw std::runtime_error("Error: Invalid operations (too many numbers " \
-								"without operator at the end)");
-	std::cout << "Result : " << this->_stack.top() << std::endl;
+int RPN::applyOp(int a, int b, char op) {
+    switch (op) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/':
+            if (b == 0)
+                throw std::runtime_error("division by zero");
+            return a / b;
+    }
+    throw std::runtime_error("invalid operator");
 }
 
-RPN::RPN(void) { std::cout << "You must enter some maths!" << std::endl; }
+int RPN::evaluate(const std::string &expr) {
+    std::stack<int> stk;
+    std::stringstream ss(expr);
+    std::string token;
 
-RPN::~RPN() {
-	// std::cout << "RPN has been destroyed!" << std::endl;
-}
+    while (ss >> token) {
+        // Le token doit etre EXACTEMENT 1 caractere s'il est un operateur
+        if (token.size() == 1 && isOperator(token[0])) {
 
-RPN::RPN(const RPN &B) { *this = B; }
+            if (stk.size() < 2)
+                throw std::runtime_error("not enough operands");
 
-RPN &RPN::operator=(const RPN &other) {
-	if (this != &other) {
-		this->_stack = other._stack;
-	}
-	return (*this);
-}
+            int b = stk.top(); stk.pop();
+            int a = stk.top(); stk.pop();
 
-void RPN::check_number(std::string number) {
-	if (number.size() > 1) {
-		this->_stack.push(std::atoi(number.c_str()));
-	} else if (std::isdigit(number.at(0))) {
-		this->_stack.push(std::atoi(number.c_str()));
-	} else
-		check_operator(number);
-}
+            int result = applyOp(a, b, token[0]);
+            stk.push(result);
+        }
+        else {
+            // ca doit etre un digit (0-9 seulement pour le sujet)
+            if (token.size() != 1 || !isdigit(token[0]))
+                throw std::runtime_error("invalid token");
 
-void RPN::check_operator(std::string ope) {
-	int one = 0, two = 0;
-	if (this->_stack.size() <= 1)
-		throw std::runtime_error("Error: invalid input!");
-	if (this->_stack.size() > 1) {
-		one = this->_stack.top();
-		this->_stack.pop();
-		two = this->_stack.top();
-		this->_stack.pop();
-	} else {
-		one = this->_stack.top();
-		this->_stack.pop();
-	}
-	if (ope.at(0) == '+')
-		this->_stack.push(one + two);
-	else if (ope.at(0) == '-')
-		this->_stack.push(two - one);
-	else if (ope.at(0) == '*')
-		this->_stack.push(one * two);
-	else if (ope.at(0) == '/')
-		this->_stack.push(two / one);
+            int value = token[0] - '0';
+            stk.push(value);
+        }
+    }
+
+    if (stk.size() != 1)
+        throw std::runtime_error("invalid expression");
+
+    return stk.top();
 }

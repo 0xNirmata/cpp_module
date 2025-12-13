@@ -1,14 +1,19 @@
-#include "../includes/BitcoinExchange.hpp"
+#include "BitcoinExchange.hpp"
 
-int main(int ac, char **av) {
-	if (ac != 2) {
-		std::cout << RED "Error: could not open file." << RESET << std::endl;
-		return (1);
-	} else {
-		try {
-			BitcoinExchange Test(av[1]);
-		} catch (const std::exception &e) {
-			std::cerr << RED << e.what() << RESET << std::endl;
-		}
-	}
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        std::cerr << "Error: could not open file." << std::endl;
+        return 1;
+    }
+
+    BitcoinExchange btc;
+
+    try {
+        btc.loadDatabase("data.csv");
+        btc.processInput(argv[1]);
+    } catch (std::exception &e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+    }
+
+    return 0;
 }
