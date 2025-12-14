@@ -13,7 +13,6 @@ BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &other) {
 	if (this != &other)
 		this->_data = other._data;
 	return *this;
-	s
 }
 
 BitcoinExchange::~BitcoinExchange() {}
